@@ -6,6 +6,10 @@
 @import './team-page-redesign.css';
 @import './career-page-redesign.css';
 @import './contact-page-redesign.css';
+@import "./seo-company-surat.css";
+@import './digital-marketing-agency-mumbai.css';
+@import './social-media-marketing-agency-mumbai.css';
+@import './performance-marketing-agency-nagpur.css';
 
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
@@ -8015,7 +8019,10 @@ body:has(.imported-home) .home-blog-card:hover img {
     transform: scale(1.06);
 }
 
-body:has(.imported-home) .home-section--clients {
+body:has(.home-section--clients) .home-section--clients {
+    --home-gutter: clamp(20px, 4vw, 56px);
+    --home-padding: max(var(--home-gutter), calc((100% - 1240px) / 2));
+    --home-gray: #f6f6f9;
     width: auto;
     max-width: none;
     margin: 0;
@@ -8024,14 +8031,14 @@ body:has(.imported-home) .home-section--clients {
     background: #fff;
 }
 
-body:has(.imported-home) .home-section--clients > .home-section__group {
+body:has(.home-section--clients) .home-section--clients > .home-section__group {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
     overflow: hidden;
 }
 
-body:has(.imported-home) .home-section--clients .home-section__group > h3 {
+body:has(.home-section--clients) .home-section--clients .home-section__group > h3 {
     grid-column: 1 / -1;
     grid-row: auto;
     justify-self: center;
@@ -8040,7 +8047,7 @@ body:has(.imported-home) .home-section--clients .home-section__group > h3 {
     text-align: center;
 }
 
-body:has(.imported-home) .home-section--clients figure {
+body:has(.home-section--clients) .home-section--clients figure {
     display: grid;
     width: auto;
     min-height: 0;
@@ -8054,14 +8061,14 @@ body:has(.imported-home) .home-section--clients figure {
     background: var(--home-gray);
 }
 
-body:has(.imported-home) .home-clients__row {
+body:has(.home-section--clients) .home-clients__row {
     display: flex;
     gap: 16px;
     width: 100%;
     overflow: hidden;
 }
 
-body:has(.imported-home) .home-clients__track {
+body:has(.home-section--clients) .home-clients__track {
     display: flex;
     flex: 0 0 max-content;
     gap: 16px;
@@ -8069,7 +8076,7 @@ body:has(.imported-home) .home-clients__track {
     will-change: transform;
 }
 
-body:has(.imported-home) .home-clients__row--2 .home-clients__track {
+body:has(.home-section--clients) .home-clients__row--2 .home-clients__track {
     animation-name: home-clients-reverse;
     animation-duration: 42s;
 }
@@ -8085,10 +8092,10 @@ body:has(.imported-home) .home-clients__row--2 .home-clients__track {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    body:has(.imported-home) .home-clients__track { animation: none; }
+    body:has(.home-section--clients) .home-clients__track { animation: none; }
 }
 
-body:has(.imported-home) .home-section--clients figure img {
+body:has(.home-section--clients) .home-section--clients figure img {
     width: auto;
     max-width: 100%;
     max-height: 100%;
@@ -8365,7 +8372,7 @@ body:has(.imported-home) .site-whatsapp svg {
         grid-row: auto;
     }
 
-    body:has(.imported-home) .home-section--clients > .home-section__group {
+    body:has(.home-section--clients) .home-section--clients > .home-section__group {
         grid-template-columns: minmax(0, 1fr);
     }
 
@@ -8392,11 +8399,11 @@ body:has(.imported-home) .site-whatsapp svg {
 }
 
 @media (max-width: 760px) {
-    body:has(.imported-home) .home-section--clients > .home-section__group {
+    body:has(.home-section--clients) .home-section--clients > .home-section__group {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    body:has(.imported-home) .home-section--clients figure {
+    body:has(.home-section--clients) .home-section--clients figure {
         flex-basis: 190px;
     }
 }
@@ -8535,7 +8542,7 @@ body:has(.imported-home) .site-whatsapp svg {
         padding-top: 96px;
     }
 
-    body:has(.imported-home) .home-section--clients {
+    body:has(.home-section--clients) .home-section--clients {
         padding-bottom: 96px;
     }
 
@@ -8547,7 +8554,7 @@ body:has(.imported-home) .site-whatsapp svg {
         right: 0;
     }
 
-    body:has(.imported-home) .home-section--clients > .home-section__group {
+    body:has(.home-section--clients) .home-section--clients > .home-section__group {
         grid-template-columns: minmax(0, 1fr);
     }
 
@@ -8927,7 +8934,7 @@ body:has(.imported-home) .home-hero__proof li > span {
     background: #10b981;
 }
 
-body:has(.imported-home) .home-section--clients figure {
+body:has(.home-section--clients) .home-section--clients figure {
     flex-basis: clamp(120px, 9.35vw, 196px);
     aspect-ratio: 1.992;
     padding: 10px;
@@ -8936,21 +8943,21 @@ body:has(.imported-home) .home-section--clients figure {
     overflow: hidden;
 }
 
-body:has(.imported-home) .home-section--clients figure img {
+body:has(.home-section--clients) .home-section--clients figure img {
     transform: scale(1.18);
 }
 
-body:has(.imported-home) .home-section--clients figure img[src$="Polla-Tech.png"],
-body:has(.imported-home) .home-section--clients figure img[src$="Quba-Dates.png"] {
+body:has(.home-section--clients) .home-section--clients figure img[src$="Polla-Tech.png"],
+body:has(.home-section--clients) .home-section--clients figure img[src$="Quba-Dates.png"] {
     transform: scale(1.45);
 }
 
-body:has(.imported-home) .home-clients__row:hover .home-clients__track {
+body:has(.home-section--clients) .home-clients__row:hover .home-clients__track {
     animation-play-state: paused;
 }
 
 @media (max-width: 760px) {
-    body:has(.imported-home) .home-section--clients figure {
+    body:has(.home-section--clients) .home-section--clients figure {
         flex-basis: 119px;
     }
 }
@@ -9895,7 +9902,7 @@ body:has(.imported-home) .home-section--blog > :is(h2, .home-section__group, .ho
 }
 
 /* Let the homepage client marquees use the full viewport and move the orbital art here. */
-body:has(.imported-home) .home-section--clients {
+body:has(.home-section--clients) .home-section--clients {
     position: relative;
     isolation: isolate;
     width: 100%;
@@ -9908,7 +9915,7 @@ body:has(.imported-home) .home-section--clients {
         linear-gradient(180deg, #fff 0%, #fbfcff 58%, #fff 100%);
 }
 
-body:has(.imported-home) .home-section--clients::after {
+body:has(.home-section--clients) .home-section--clients::after {
     position: absolute;
     z-index: 0;
     right: -260px;
@@ -9922,7 +9929,7 @@ body:has(.imported-home) .home-section--clients::after {
     pointer-events: none;
 }
 
-body:has(.imported-home) .home-section--clients > .home-section__group {
+body:has(.home-section--clients) .home-section--clients > .home-section__group {
     position: relative;
     z-index: 1;
     display: grid;
@@ -9934,7 +9941,7 @@ body:has(.imported-home) .home-section--clients > .home-section__group {
     overflow: hidden;
 }
 
-body:has(.imported-home) .home-section--clients .home-section__group > h3 {
+body:has(.home-section--clients) .home-section--clients .home-section__group > h3 {
     position: relative;
     z-index: 1;
     justify-self: center;
@@ -9944,14 +9951,14 @@ body:has(.imported-home) .home-section--clients .home-section__group > h3 {
     text-align: center;
 }
 
-body:has(.imported-home) .home-section--clients .home-clients__row {
+body:has(.home-section--clients) .home-section--clients .home-clients__row {
     width: 100%;
 }
 
 @media (max-width: 760px) {
-    body:has(.imported-home) .home-section--clients { padding: 72px 0 88px; }
-    body:has(.imported-home) .home-section--clients .home-section__group > h3 { margin-bottom: 20px; }
-    body:has(.imported-home) .home-section--clients::after {
+    body:has(.home-section--clients) .home-section--clients { padding: 72px 0 88px; }
+    body:has(.home-section--clients) .home-section--clients .home-section__group > h3 { margin-bottom: 20px; }
+    body:has(.home-section--clients) .home-section--clients::after {
         right: -240px;
         bottom: -320px;
         width: 440px;
@@ -9960,15 +9967,15 @@ body:has(.imported-home) .home-section--clients .home-clients__row {
 
 /* Keep the client heading close to the Blog slider controls. */
 body:has(.imported-home) .home-section--blog { padding-bottom: 8px; }
-body:has(.imported-home) .home-section--clients { padding-top: 8px; }
+body:has(.home-section--clients) .home-section--clients { padding-top: 8px; }
 
 @media (max-width: 640px) {
     body:has(.imported-home) .home-section--blog { padding-bottom: 6px; }
-    body:has(.imported-home) .home-section--clients { padding-top: 6px; }
+    body:has(.home-section--clients) .home-section--clients { padding-top: 6px; }
 }
 
 /* Responsive client heading treatment and the Blog section eyebrow dot. */
-body:has(.imported-home) .home-section--clients .home-section__group > h3 {
+body:has(.home-section--clients) .home-section--clients .home-section__group > h3 {
     position: relative;
     width: min(100%, 1280px);
     padding-inline: var(--home-gutter);
@@ -9977,7 +9984,7 @@ body:has(.imported-home) .home-section--clients .home-section__group > h3 {
     text-wrap: balance;
 }
 
-body:has(.imported-home) .home-section--clients .home-clients__trusted-badge {
+body:has(.home-section--clients) .home-section--clients .home-clients__trusted-badge {
     display: flex;
     grid-column: 1 / -1;
     align-items: center;
@@ -9992,7 +9999,7 @@ body:has(.imported-home) .home-section--clients .home-clients__trusted-badge {
     text-transform: uppercase;
 }
 
-body:has(.imported-home) .home-section--clients .home-clients__trusted-badge::before {
+body:has(.home-section--clients) .home-section--clients .home-clients__trusted-badge::before {
     display: inline-block;
     width: 28px;
     height: 2px;
@@ -10001,7 +10008,7 @@ body:has(.imported-home) .home-section--clients .home-clients__trusted-badge::be
     content: '';
 }
 
-body:has(.imported-home) .home-section--clients .home-section__group > h3::after {
+body:has(.home-section--clients) .home-section--clients .home-section__group > h3::after {
     position: absolute;
     bottom: -16px;
     left: 50%;

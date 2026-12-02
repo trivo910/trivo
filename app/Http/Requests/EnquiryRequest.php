@@ -23,6 +23,7 @@ class EnquiryRequest extends FormRequest
             'company' => ['nullable', 'string', 'max:255', 'not_regex:/[\r\n]/'],
             'message' => ['required_if:form,contact', 'nullable', 'string', 'max:10000'],
             'website' => ['nullable', 'string', 'max:0'],
+            'site_url' => ['nullable', 'url:http,https', 'max:2048'],
         ];
     }
 }

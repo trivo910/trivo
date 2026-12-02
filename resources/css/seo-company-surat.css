@@ -1,0 +1,202 @@
+/* Trivo SEO Company in Surat — scoped styles; no framework required. */
+.trivo-seo-page {
+    --seo-ink: #101936;
+    --seo-muted: #68758a;
+    --seo-blue: #0876e8;
+    --seo-blue-dark: #07569c;
+    --seo-lavender: #f3f0ff;
+    --seo-line: #e6eaf2;
+    --seo-white: #fff;
+    color: var(--seo-ink);
+    background: #fff;
+    font-family: inherit;
+    overflow: hidden;
+}
+.trivo-seo-page * { box-sizing: border-box; }
+.trivo-seo-page a { color: inherit; text-decoration: none; }
+.trivo-seo-page .seo-container { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
+.trivo-seo-page .seo-section { padding: 112px 0; }
+.trivo-seo-page h1,.trivo-seo-page h2,.trivo-seo-page h3,.trivo-seo-page p { margin-top: 0; }
+.trivo-seo-page h1,.trivo-seo-page h2,.trivo-seo-page h3 { letter-spacing: -.045em; }
+.trivo-seo-page .seo-kicker,.trivo-seo-page .seo-eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--seo-blue-dark); font-size: 11px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+.trivo-seo-page .seo-eyebrow__dot { width: 8px; height: 8px; border-radius: 50%; background: #20c997; box-shadow: 0 0 0 5px #20c99720; }
+.trivo-seo-page .seo-hero { position: relative; isolation: isolate; padding: 104px 0 30px; background: radial-gradient(ellipse at 82% 35%, #e8f2ff 0, transparent 36%), linear-gradient(130deg,#fbfcff 0%,#f7f5ff 55%,#fff 100%); }
+.trivo-seo-page .seo-hero__grid { display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; gap: 55px; min-height: 510px; }
+.trivo-seo-page .seo-hero__copy { position: relative; z-index: 2; }
+.trivo-seo-page .seo-hero h1 { max-width: 650px; margin: 23px 0 22px; font-size: clamp(46px,5.4vw,72px); line-height: 1.04; font-weight: 800; }
+.trivo-seo-page h1 span,.trivo-seo-page h2 span { color: var(--seo-blue); }
+.trivo-seo-page .seo-lead { max-width: 590px; color: var(--seo-muted); font-size: 18px; line-height: 1.8; }
+.trivo-seo-page .seo-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 25px; margin-top: 32px; }
+.trivo-seo-page .seo-button { display: inline-flex; align-items: center; justify-content: center; gap: 25px; min-height: 56px; padding: 0 25px; border: 0; border-radius: 999px; font: inherit; font-weight: 750; cursor: pointer; transition: transform .25s, box-shadow .25s, background .25s; }
+.trivo-seo-page .seo-button:hover { transform: translateY(-3px); box-shadow: 0 14px 30px #10193625; }
+.trivo-seo-page .seo-button--dark { color: #fff; background: #101522; }
+.trivo-seo-page .seo-button--dark:hover { background: var(--seo-blue-dark); }
+.trivo-seo-page .seo-button--light { color: var(--seo-ink); background: #fff; }
+.trivo-seo-page .seo-text-link,.trivo-seo-page .seo-inline-link { font-weight: 750; border-bottom: 1px solid #9ebee8; padding-bottom: 7px; }
+.trivo-seo-page .seo-text-link span,.trivo-seo-page .seo-inline-link span { color: var(--seo-blue); margin-left: 8px; }
+.trivo-seo-page .seo-hero__proof { display: flex; align-items: center; gap: 13px; margin-top: 46px; }
+.trivo-seo-page .seo-proof-avatars { display: flex; }
+.trivo-seo-page .seo-proof-avatars span { display: grid; place-items: center; width: 34px; height: 34px; margin-left: -7px; border: 3px solid #fff; border-radius: 50%; color: #fff; background: var(--seo-blue); font-size: 11px; font-weight: 800; }
+.trivo-seo-page .seo-proof-avatars span:first-child { margin-left: 0; background: #8b5cf6; }
+.trivo-seo-page .seo-proof-avatars span:last-child { background: #18a879; }
+.trivo-seo-page .seo-hero__proof p { margin: 0; line-height: 1.4; font-size: 13px; }
+.trivo-seo-page .seo-hero__proof small { color: var(--seo-muted); }
+.trivo-seo-page .seo-visual { position: relative; display: grid; place-items: center; min-height: 470px; }
+.trivo-seo-page .seo-orbit { position: absolute; border: 1px solid #a9cfff70; border-radius: 50%; transform: rotate(-22deg); }
+.trivo-seo-page .seo-orbit--outer { width: 490px; height: 390px; }
+.trivo-seo-page .seo-orbit--inner { width: 390px; height: 300px; border-style: dashed; animation: seo-spin 38s linear infinite; }
+.trivo-seo-page .seo-dashboard { position: relative; z-index: 2; width: min(430px,90%); overflow: hidden; border: 1px solid #fff; border-radius: 20px; background: #fff; box-shadow: 0 30px 80px #305b9825; transform: rotate(-3deg); animation: seo-float 6s ease-in-out infinite; }
+.trivo-seo-page .seo-dashboard__top { display: flex; align-items: center; gap: 6px; padding: 15px 18px; border-bottom: 1px solid #edf0f6; }
+.trivo-seo-page .seo-dashboard__top span { width: 7px; height: 7px; border-radius: 50%; background: #d5ddeb; }
+.trivo-seo-page .seo-dashboard__top b { margin-left: auto; color: #9aa6b8; font-size: 8px; letter-spacing: .12em; }
+.trivo-seo-page .seo-dashboard__body { padding: 25px 28px 20px; }
+.trivo-seo-page .seo-dashboard__label { color: var(--seo-muted); font-size: 12px; }
+.trivo-seo-page .seo-dashboard__label i { float: right; color: #18a879; font-style: normal; }
+.trivo-seo-page .seo-dashboard__metric { margin-top: 12px; color: var(--seo-blue); font-size: 42px; font-weight: 850; letter-spacing: -.06em; }
+.trivo-seo-page .seo-dashboard__metric small { display: block; color: var(--seo-muted); font-size: 11px; font-weight: 500; letter-spacing: 0; }
+.trivo-seo-page .seo-chart { display: flex; gap: 12px; height: 155px; margin-top: 18px; }
+.trivo-seo-page .seo-chart__y { display: flex; flex-direction: column; justify-content: space-between; color: #a5afbd; font-size: 9px; }
+.trivo-seo-page .seo-chart svg { width: 100%; overflow: visible; background: repeating-linear-gradient(to bottom,transparent 0,transparent 36px,#edf1f7 37px); }
+.trivo-seo-page .seo-chart__area { fill: url(#seoChartFill); }
+.trivo-seo-page .seo-chart__line { fill: none; stroke: #0876e8; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 600; stroke-dashoffset: 600; animation: seo-draw 2.5s .4s ease forwards; }
+.trivo-seo-page .seo-chart circle { fill: #0876e8; stroke: #fff; stroke-width: 3; }
+.trivo-seo-page .seo-dashboard__footer { display: flex; justify-content: space-between; padding-top: 14px; border-top: 1px solid #edf0f6; color: var(--seo-muted); font-size: 10px; }
+.trivo-seo-page .seo-dashboard__footer strong { color: #18a879; }
+.trivo-seo-page .seo-float-card { position: absolute; z-index: 3; display: flex; align-items: center; gap: 11px; padding: 13px 16px; border: 1px solid #fff; border-radius: 13px; background: #ffffffed; box-shadow: 0 15px 45px #2b55951b; animation: seo-float 5s ease-in-out infinite; }
+.trivo-seo-page .seo-float-card--rank { top: 65px; left: -5px; }
+.trivo-seo-page .seo-float-card--local { right: -10px; bottom: 60px; animation-delay: -2s; }
+.trivo-seo-page .seo-float-card__icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; color: var(--seo-blue); background: #e9f3ff; font-size: 22px; }
+.trivo-seo-page .seo-float-card small,.trivo-seo-page .seo-float-card strong { display: block; }
+.trivo-seo-page .seo-float-card small { color: var(--seo-muted); font-size: 9px; }
+.trivo-seo-page .seo-float-card strong { font-size: 11px; }
+.trivo-seo-page .seo-float-card>b { color: #18a879; }
+.trivo-seo-page .seo-visual__spark { position: absolute; color: #f2b544; font-size: 30px; animation: seo-pulse 3s ease-in-out infinite; }
+.trivo-seo-page .seo-visual__spark--a { top: 35px; right: 70px; }.trivo-seo-page .seo-visual__spark--b { bottom: 70px; left: 35px; animation-delay: -1.5s; }
+.trivo-seo-page .seo-visual__orb { position: absolute; right: 12%; top: 10%; width: 15px; height: 15px; border-radius: 50%; background: #8b5cf6; box-shadow: 0 0 0 9px #8b5cf620; }
+.trivo-seo-page .seo-hero__glow { position: absolute; z-index: -1; border-radius: 50%; filter: blur(2px); }
+.trivo-seo-page .seo-hero__glow--one { width: 220px; height: 220px; top: 0; left: -100px; background: #dceaff80; }
+.trivo-seo-page .seo-hero__glow--two { width: 280px; height: 280px; right: -130px; bottom: -100px; background: #e8e0ff80; }
+.trivo-seo-page .seo-hero__bottom { display: flex; align-items: center; gap: 18px; margin-top: 55px; color: #8190a5; font-size: 9px; font-weight: 800; letter-spacing: .16em; }
+.trivo-seo-page .seo-hero__bottom-line { flex: 1; height: 1px; background: #dce5f2; }
+.trivo-seo-page .seo-trust__grid { display: grid; grid-template-columns: 1fr .8fr; gap: 100px; align-items: end; }
+.trivo-seo-page .seo-trust h2,.trivo-seo-page .seo-section-heading h2,.trivo-seo-page .seo-process h2,.trivo-seo-page .seo-local h2,.trivo-seo-page .seo-faq h2,.trivo-seo-page .seo-audit h2 { margin: 17px 0 0; font-size: clamp(34px,4vw,52px); line-height: 1.1; font-weight: 800; }
+.trivo-seo-page .seo-trust__text p,.trivo-seo-page .seo-section-heading>p,.trivo-seo-page .seo-local__copy>p,.trivo-seo-page .seo-faq__grid>div>p,.trivo-seo-page .seo-audit__copy>p { color: var(--seo-muted); font-size: 16px; line-height: 1.8; }
+.trivo-seo-page .seo-benefit-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; margin-top: 65px; }
+.trivo-seo-page .seo-benefit { position: relative; padding: 26px 22px; border: 1px solid var(--seo-line); border-radius: 18px; background: #fff; transition: transform .3s,box-shadow .3s,border-color .3s; }
+.trivo-seo-page .seo-benefit:hover { transform: translateY(-7px); border-color: #b9d8ff; box-shadow: 0 20px 45px #1b4d8812; }
+.trivo-seo-page .seo-benefit>span { position: absolute; top: 25px; right: 22px; color: #aab5c5; font-size: 11px; font-weight: 800; }
+.trivo-seo-page .seo-benefit__icon,.trivo-seo-page .seo-service-card__icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; color: var(--seo-blue); background: #eaf3ff; font-size: 24px; }
+.trivo-seo-page .seo-benefit h3 { margin: 25px 0 8px; font-size: 17px; letter-spacing: -.02em; }
+.trivo-seo-page .seo-benefit p { margin: 0; color: var(--seo-muted); font-size: 13px; line-height: 1.7; }
+.trivo-seo-page .seo-services { background: #f8faff; }
+.trivo-seo-page .seo-section-heading { max-width: 720px; margin: 0 auto 48px; text-align: center; }
+.trivo-seo-page .seo-section-heading>p { margin: 18px 0 0; }
+.trivo-seo-page .seo-service-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+.trivo-seo-page .seo-service-card { position: relative; min-height: 270px; padding: 30px; overflow: hidden; border: 1px solid #e7ebf4; border-radius: 20px; background: #fff; transition: transform .3s,box-shadow .3s; }
+.trivo-seo-page .seo-service-card:hover { transform: translateY(-8px); box-shadow: 0 22px 50px #1d37601a; }
+.trivo-seo-page .seo-service-card:after { position: absolute; content: ""; width: 150px; height: 150px; right: -65px; bottom: -75px; border-radius: 50%; background: var(--card-tint); transition: transform .4s; }
+.trivo-seo-page .seo-service-card:hover:after { transform: scale(1.4); }
+.trivo-seo-page .seo-service-card__number { position: absolute; top: 32px; right: 30px; color: #9aa7ba; font-size: 11px; font-weight: 800; }
+.trivo-seo-page .seo-service-card h3 { margin: 24px 0 10px; font-size: 19px; }
+.trivo-seo-page .seo-service-card p { max-width: 300px; margin: 0; color: var(--seo-muted); font-size: 13px; line-height: 1.75; }
+.trivo-seo-page .seo-service-card>a { position: absolute; z-index: 1; right: 25px; bottom: 22px; display: grid; place-items: center; width: 35px; height: 35px; border-radius: 50%; color: #fff; background: var(--card-accent); }
+.trivo-seo-page .seo-service-card--blue { --card-tint:#e1efff;--card-accent:#1675df; }.trivo-seo-page .seo-service-card--violet { --card-tint:#eee6ff;--card-accent:#8a5be8; }.trivo-seo-page .seo-service-card--amber { --card-tint:#fff1d2;--card-accent:#d99b13; }.trivo-seo-page .seo-service-card--mint { --card-tint:#ddf6ed;--card-accent:#20a879; }.trivo-seo-page .seo-service-card--rose { --card-tint:#ffe7ed;--card-accent:#e16c8c; }.trivo-seo-page .seo-service-card--slate { --card-tint:#e7edf5;--card-accent:#536987; }
+.trivo-seo-page .seo-service-card--violet .seo-service-card__icon { color:#8a5be8;background:#f1eaff; }.trivo-seo-page .seo-service-card--amber .seo-service-card__icon { color:#d99b13;background:#fff4d9; }.trivo-seo-page .seo-service-card--mint .seo-service-card__icon { color:#20a879;background:#e3f8ef; }.trivo-seo-page .seo-service-card--rose .seo-service-card__icon { color:#e16c8c;background:#fff0f3; }.trivo-seo-page .seo-service-card--slate .seo-service-card__icon { color:#536987;background:#edf1f7; }
+.trivo-seo-page .seo-process { color: #fff; background: radial-gradient(circle at 10% 90%,#2457a7 0,transparent 30%),linear-gradient(125deg,#101a38,#172b54); }
+.trivo-seo-page .seo-process .seo-kicker { color: #8fc4ff; }
+.trivo-seo-page .seo-process__inner { display: grid; grid-template-columns: .85fr 1.15fr; gap: 100px; }
+.trivo-seo-page .seo-process h2 { margin-bottom: 20px; }.trivo-seo-page .seo-process h2 span { color: #80baff; }
+.trivo-seo-page .seo-process__intro>p { max-width: 400px; margin-bottom: 30px; color: #c2cde0; line-height: 1.8; }
+.trivo-seo-page .seo-steps { border-top: 1px solid #ffffff30; }
+.trivo-seo-page .seo-step { display: grid; grid-template-columns: 55px 1fr; gap: 20px; padding: 24px 0; border-bottom: 1px solid #ffffff30; }
+.trivo-seo-page .seo-step>span { color: #83baff; font-size: 13px; font-weight: 800; }
+.trivo-seo-page .seo-step h3 { margin: 0 0 7px; font-size: 19px; letter-spacing: -.02em; }
+.trivo-seo-page .seo-step p { margin: 0; color: #c2cde0; font-size: 13px; line-height: 1.7; }
+.trivo-seo-page .seo-local__grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 80px; }
+.trivo-seo-page .seo-local__copy>p { margin: 22px 0; }
+.trivo-seo-page .seo-check-list { display: grid; gap: 13px; padding: 0; margin: 25px 0 0; list-style: none; }
+.trivo-seo-page .seo-check-list li { display: flex; align-items: center; gap: 12px; color: #47556a; font-size: 14px; }
+.trivo-seo-page .seo-check-list li:before { content: "✓"; display: grid; place-items: center; flex: 0 0 23px; width: 23px; height: 23px; border-radius: 50%; color: var(--seo-blue); background: #e8f3ff; font-weight: 900; }
+.trivo-seo-page .seo-map-card { position: relative; display: grid; place-items: center; min-height: 420px; overflow: hidden; border: 1px solid #e5ebf6; border-radius: 28px; background: radial-gradient(circle at center,#eaf3ff 0,#f6f4ff 50%,#f9fbff 75%); }
+.trivo-seo-page .seo-map-card__rings { position: absolute; width: 330px; height: 330px; border: 1px solid #a9cfff; border-radius: 50%; box-shadow: 0 0 0 35px #dceaff70,0 0 0 70px #dceaff40,0 0 0 105px #dceaff20; }
+.trivo-seo-page .seo-map-card__pin { position: relative; z-index: 1; display: grid; place-items: center; width: 90px; height: 90px; border: 12px solid #fff; border-radius: 50% 50% 50% 8px; color: #fff; background: var(--seo-blue); box-shadow: 0 18px 40px #0876e850; font-size: 36px; transform: rotate(-45deg); }
+.trivo-seo-page .seo-map-card__label { position: absolute; z-index: 2; bottom: 42px; left: 42px; display: grid; gap: 5px; padding: 17px 20px; border: 1px solid #fff; border-radius: 14px; background: #ffffffed; box-shadow: 0 15px 40px #1d376018; }
+.trivo-seo-page .seo-map-card__label small { color: var(--seo-blue); font-size: 9px; font-weight: 800; letter-spacing: .13em; }.trivo-seo-page .seo-map-card__label strong { font-size: 17px; }.trivo-seo-page .seo-map-card__label span { color: var(--seo-muted); font-size: 11px; }
+.trivo-seo-page .seo-map-card__tag { position: absolute; padding: 10px 14px; border: 1px solid #fff; border-radius: 999px; color: #42536c; background: #fff; box-shadow: 0 10px 25px #1d376015; font-size: 10px; font-weight: 700; animation: seo-float 5s ease-in-out infinite; }.trivo-seo-page .seo-map-card__tag--one { top: 65px; right: 45px; }.trivo-seo-page .seo-map-card__tag--two { top: 135px; left: 40px; animation-delay: -2s; }
+.trivo-seo-page .seo-industries { background: #f8faff; }
+.trivo-seo-page .seo-industry-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
+.trivo-seo-page .seo-industry-grid>div { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 75px; padding: 18px; border: 1px solid #e5eaf3; border-radius: 14px; background: #fff; font-size: 13px; font-weight: 700; transition: .25s; }
+.trivo-seo-page .seo-industry-grid>div:hover { transform: translateY(-4px); border-color: #a8ceff; box-shadow: 0 12px 25px #1d376010; }.trivo-seo-page .seo-industry-grid span { color: var(--seo-blue); font-size: 18px; }
+.trivo-seo-page .seo-cta-band { padding: 65px 0; background: linear-gradient(110deg,#eaf3ff,#f1edff); }
+.trivo-seo-page .seo-cta-band__inner { display: flex; align-items: center; justify-content: space-between; gap: 35px; }
+.trivo-seo-page .seo-cta-band h2 { max-width: 700px; margin: 13px 0; font-size: clamp(30px,3.5vw,43px); line-height: 1.12; }.trivo-seo-page .seo-cta-band p { margin: 0; color: var(--seo-muted); line-height: 1.7; }
+.trivo-seo-page .seo-faq__grid { display: grid; grid-template-columns: .7fr 1.3fr; gap: 90px; }
+.trivo-seo-page .seo-accordion details { border-bottom: 1px solid var(--seo-line); }
+.trivo-seo-page .seo-accordion summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 0; cursor: pointer; list-style: none; font-size: 15px; font-weight: 750; }
+.trivo-seo-page .seo-accordion summary::-webkit-details-marker { display: none; }.trivo-seo-page .seo-accordion summary span { color: var(--seo-blue); font-size: 23px; transition: transform .25s; }.trivo-seo-page .seo-accordion details[open] summary span { transform: rotate(45deg); }
+.trivo-seo-page .seo-accordion details p { max-width: 650px; padding: 0 35px 20px 0; margin: 0; color: var(--seo-muted); font-size: 14px; line-height: 1.8; }
+.trivo-seo-page .seo-audit { background: #f8faff; }
+.trivo-seo-page .seo-audit__grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 90px; align-items: center; }
+.trivo-seo-page .seo-audit__copy>p { margin-top: 22px; }
+.trivo-seo-page .seo-audit__note { display: flex; align-items: center; gap: 14px; margin-top: 35px; }.trivo-seo-page .seo-audit__note>span { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; color: var(--seo-blue); background: #e4f1ff; font-size: 22px; }.trivo-seo-page .seo-audit__note p { margin: 0; font-size: 13px; line-height: 1.5; }.trivo-seo-page .seo-audit__note small { color: var(--seo-muted); }
+.trivo-seo-page .seo-audit-form { padding: 38px; border: 1px solid #e6eaf2; border-radius: 24px; background: #fff; box-shadow: 0 25px 70px #1d37600d; }
+.trivo-seo-page .seo-audit-form h3 { margin: 12px 0 25px; font-size: 27px; }
+.trivo-seo-page .seo-audit-form label { display: block; margin: 14px 0 7px; color: #344158; font-size: 12px; font-weight: 750; }
+.trivo-seo-page .seo-audit-form label span { color: #98a3b3; font-weight: 500; }
+.trivo-seo-page .seo-audit-form input,.trivo-seo-page .seo-audit-form textarea { display: block; width: 100%; padding: 14px 15px; border: 1px solid #dfe5ef; border-radius: 10px; outline: 0; color: var(--seo-ink); background: #fbfcff; font: inherit; font-size: 13px; transition: border .2s,box-shadow .2s; }
+.trivo-seo-page .seo-audit-form input:focus,.trivo-seo-page .seo-audit-form textarea:focus { border-color: #72aff5; box-shadow: 0 0 0 4px #0876e815; }
+.trivo-seo-page .seo-audit-form textarea { resize: vertical; min-height: 90px; }
+.trivo-seo-page .seo-audit-form button { width: 100%; margin-top: 20px; }
+.trivo-seo-page .seo-form-note { display: block; margin-top: 13px; color: #8a96a8; font-size: 10px; line-height: 1.6; }
+.trivo-seo-page [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1); }
+.trivo-seo-page [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+@keyframes seo-float { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-12px) rotate(-2deg); } }
+@keyframes seo-spin { to { transform: rotate(338deg); } }
+@keyframes seo-pulse { 0%,100% { opacity:.55; transform:scale(.9); } 50% { opacity:1; transform:scale(1.15); } }
+@keyframes seo-draw { to { stroke-dashoffset:0; } }
+
+@media (max-width: 900px) {
+    .trivo-seo-page .seo-section { padding: 82px 0; }
+    .trivo-seo-page .seo-hero { padding-top: 70px; }
+    .trivo-seo-page .seo-hero__grid,.trivo-seo-page .seo-trust__grid,.trivo-seo-page .seo-process__inner,.trivo-seo-page .seo-local__grid,.trivo-seo-page .seo-faq__grid,.trivo-seo-page .seo-audit__grid { grid-template-columns: 1fr; gap: 45px; }
+    .trivo-seo-page .seo-hero__grid { min-height: 0; }
+    .trivo-seo-page .seo-visual { min-height: 420px; }
+    .trivo-seo-page .seo-benefit-grid { grid-template-columns: repeat(2,1fr); }
+    .trivo-seo-page .seo-service-grid { grid-template-columns: repeat(2,1fr); }
+    .trivo-seo-page .seo-industry-grid { grid-template-columns: repeat(2,1fr); }
+    .trivo-seo-page .seo-cta-band__inner { align-items: flex-start; flex-direction: column; }
+    .trivo-seo-page .seo-faq__grid { gap: 25px; }
+}
+@media (max-width: 560px) {
+    .trivo-seo-page .seo-container { width: min(100% - 34px,1180px); }
+    .trivo-seo-page .seo-section { padding: 65px 0; }
+    .trivo-seo-page .seo-hero { padding-top: 55px; }
+    .trivo-seo-page .seo-hero h1 { font-size: clamp(39px,11vw,54px); }
+    .trivo-seo-page .seo-lead { font-size: 15px; }
+    .trivo-seo-page .seo-actions { align-items: flex-start; flex-direction: column; gap: 18px; }
+    .trivo-seo-page .seo-visual { min-height: 340px; margin-inline: -8px; }
+    .trivo-seo-page .seo-dashboard { width: 84%; }
+    .trivo-seo-page .seo-dashboard__body { padding: 18px; }
+    .trivo-seo-page .seo-orbit--outer { width: 330px; height: 280px; }
+    .trivo-seo-page .seo-orbit--inner { width: 270px; height: 220px; }
+    .trivo-seo-page .seo-float-card { padding: 9px 10px; }
+    .trivo-seo-page .seo-float-card--rank { left: 0; top: 35px; }
+    .trivo-seo-page .seo-float-card--local { right: 0; bottom: 35px; }
+    .trivo-seo-page .seo-hero__bottom { margin-top: 30px; font-size: 8px; }
+    .trivo-seo-page .seo-trust__grid { gap: 22px; }
+    .trivo-seo-page .seo-benefit-grid,.trivo-seo-page .seo-service-grid { grid-template-columns: 1fr; }
+    .trivo-seo-page .seo-service-card { min-height: 235px; }
+    .trivo-seo-page .seo-process__inner { gap: 35px; }
+    .trivo-seo-page .seo-map-card { min-height: 330px; }
+    .trivo-seo-page .seo-map-card__rings { width: 230px; height: 230px; }
+    .trivo-seo-page .seo-map-card__label { bottom: 20px; left: 18px; }
+    .trivo-seo-page .seo-map-card__tag--one { top: 30px; right: 15px; }
+    .trivo-seo-page .seo-map-card__tag--two { top: 100px; left: 15px; }
+    .trivo-seo-page .seo-industry-grid { grid-template-columns: 1fr; }
+    .trivo-seo-page .seo-audit-form { padding: 24px 19px; }
+    .trivo-seo-page .seo-cta-band { padding: 50px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .trivo-seo-page *, .trivo-seo-page *::before, .trivo-seo-page *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    .trivo-seo-page [data-reveal] { opacity: 1; transform: none; }
+}

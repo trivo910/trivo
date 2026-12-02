@@ -409,6 +409,10 @@
 }
 .about-page--redesign .about-page__reviews-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 
+.about-page--redesign > .home-section--clients {
+    --home-gutter: clamp(20px, 4vw, 56px);
+    --home-padding: max(var(--home-gutter), calc((100% - 1240px) / 2));
+}
 .about-page--redesign .about-page__clients { padding-block: 0 70px; }
 .about-page--redesign .about-page__clients .about-page__section-heading { margin-bottom: 22px; }
 .about-page--redesign .about-page__clients .home-section--clients { overflow: visible; padding: 0; background: transparent; }

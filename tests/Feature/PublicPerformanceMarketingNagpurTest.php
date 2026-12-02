@@ -5,7 +5,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
 
-it('renders the Nagpur performance marketing reference layout with imported content and responsive enquiry forms', function () {
+it('can still prepare the legacy Nagpur content layout', function () {
     $html = <<<'HTML'
 <h1>Best Performance Marketing Agency in Nagpur</h1>
 <h2>Scale Smarter with Trivo</h2>
@@ -99,41 +99,33 @@ it('renders the Nagpur performance marketing reference layout with imported cont
 <a href="https://maps.app.goo.gl/F7bhGNiJ9ZF17nDk9">VIEW ON MAP</a>
 HTML;
 
-    Page::query()->create([
-        'title' => 'Best Performance Marketing Agency in Nagpur',
-        'path' => '/performance-marketing-agency-nagpur',
-        'status' => 'published',
-        'published_at' => now(),
-        'blocks' => [[
-            'type' => 'legacy_html',
-            'html' => $html,
-        ]],
-    ]);
-
-    $response = $this->get('/performance-marketing-agency-nagpur');
-    $response->assertOk()
-        ->assertSee('<title>Best Performance Marketing Agency in Nagpur | Trivo</title>', false)
-        ->assertSee('href="http://localhost:8000/performance-marketing-agency-nagpur"', false)
-        ->assertSee('service-page--performance-marketing-agency-nagpur', false)
-        ->assertSee('performance-marketing-proof', false)
-        ->assertSee('performance-marketing-benefit', false)
-        ->assertSee('performance-marketing-industry', false)
-        ->assertSee('performance-marketing-tool', false)
-        ->assertSee('service-section--performance-hero', false)
-        ->assertSee('service-section--performance-service', false)
-        ->assertSee('Clients We works with')
-        ->assertSee('Get in Touch')
-        ->assertSee('href="mailto:contact@trivo.in"', false)
-        ->assertSee('data-backed campaigns')
-        ->assertDontSee('href="/?name=', false);
-
-    $rendered = $response->getContent();
-    expect(substr_count($rendered, '<h1'))->toBe(1)
+    $rendered = app(\App\Services\Content\ServicePageLayout::class)->render($html, '/performance-marketing-agency-nagpur');
+    expect($rendered)->toContain('performance-marketing-proof', 'performance-marketing-benefit', 'service-section--performance-hero')
         ->and(substr_count($rendered, 'class="performance-marketing-benefit"'))->toBe(5)
         ->and(substr_count($rendered, 'class="performance-marketing-industry"'))->toBe(8)
         ->and(substr_count($rendered, 'class="performance-marketing-tool"'))->toBe(7)
         ->and(substr_count($rendered, 'class="performance-marketing-form"'))->toBe(2)
-        ->and(substr_count($rendered, 'data-home-enquiry'))->toBe(3)
         ->and(strpos($rendered, 'performance-marketing-proof'))->toBeLessThan(strpos($rendered, 'Why Trivo is the Right Performance Marketing Partner'))
         ->and(strpos($rendered, 'performance-marketing-industries'))->toBeLessThan(strpos($rendered, 'Our Performance Process'));
+});
+
+it('renders the standalone Nagpur page with published SEO metadata', function () {
+    Page::query()->create([
+        'title' => 'Performance Marketing Nagpur', 'path' => '/performance-marketing-agency-nagpur',
+        'status' => 'published', 'published_at' => now(), 'seo_title' => 'Nagpur SEO title',
+        'seo_description' => 'Nagpur description', 'canonical_url' => 'https://trivo.in/performance-marketing-agency-nagpur',
+        'robots' => 'noindex, follow', 'blocks' => [['type' => 'legacy_html', 'html' => '<p>Old imported content</p>']],
+    ]);
+
+    $this->get('/performance-marketing-agency-nagpur')->assertOk()
+        ->assertSee('class="trivo-performance-page"', false)
+        ->assertSee('<title>Nagpur SEO title</title>', false)
+        ->assertSee('Nagpur description')->assertSee('https://trivo.in/performance-marketing-agency-nagpur')
+        ->assertSee('noindex, follow')->assertSee(route('enquiries.store'))
+        ->assertDontSee('Old imported content');
+});
+
+it('does not render an unpublished Nagpur page', function () {
+    Page::query()->create(['title' => 'Nagpur', 'path' => '/performance-marketing-agency-nagpur', 'status' => 'draft']);
+    $this->get('/performance-marketing-agency-nagpur')->assertNotFound();
 });

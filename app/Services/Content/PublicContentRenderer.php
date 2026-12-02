@@ -20,6 +20,22 @@ class PublicContentRenderer
 {
     public function render(Page|Post $content): View
     {
+        if ($content instanceof Page && $content->path === '/performance-marketing-agency-nagpur') {
+            return view('pages.performance-marketing-agency-nagpur', ['record' => $content]);
+        }
+
+        if ($content instanceof Page && $content->path === '/social-media-marketing-agency-in-mumbai') {
+            return view('pages.social-media-marketing-agency-mumbai', ['record' => $content]);
+        }
+
+        if ($content instanceof Page && $content->path === '/digital-marketing-agency-in-mumbai') {
+            return view('pages.digital-marketing-agency-mumbai', ['record' => $content]);
+        }
+
+        if ($content instanceof Page && $content->path === '/seo-company-surat') {
+            return view('pages.seo-company-surat', ['record' => $content]);
+        }
+
         if ($content instanceof Page && $content->path === '/marketing-agency-in-bahrain') {
             return view('pages.marketing-agency-in-bahrain', ['record' => $content]);
         }

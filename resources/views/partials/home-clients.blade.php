@@ -1,6 +1,6 @@
 @php
     $headingId = $headingId ?? 'home-clients-title';
-    $showTrustedPartnershipsBadge = $showTrustedPartnershipsBadge ?? false;
+    $showTrustedPartnershipsBadge = $showTrustedPartnershipsBadge ?? true;
     $clients = [
         ['Sanjari-2.png', 'Sanjari'],
         ['Polla-Tech.png', 'Polla Tech'],

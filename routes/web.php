@@ -4,6 +4,7 @@ use App\Http\Controllers\Web\BlogController;
 use App\Http\Controllers\Web\EnquiryController;
 use App\Http\Controllers\Web\HomeController;
 use App\Http\Controllers\Web\ResolvePublicContentController;
+use App\Models\Page;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -23,5 +24,11 @@ Route::get('/privacy-policy', [HomeController::class, 'privacyPolicy'])->name('p
 Route::get('/terms-conditions', [HomeController::class, 'termsConditions'])->name('terms-conditions');
 Route::get('/return-refund-policy', [HomeController::class, 'refundPolicy'])->name('return-refund-policy');
 Route::view('/search-engine-optimization-preview', 'pages.search-engine-optimization')->name('search-engine-optimization.preview');
+
+if (app()->environment(['local', 'testing'])) {
+    Route::get('/preview/seo-company-surat', fn () => response()->view('pages.seo-company-surat', [
+        'record' => new Page(['title' => 'SEO Company in Surat']),
+    ])->header('X-Robots-Tag', 'noindex, nofollow'));
+}
 
 Route::fallback(ResolvePublicContentController::class);

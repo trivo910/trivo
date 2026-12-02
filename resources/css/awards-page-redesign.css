@@ -479,45 +479,6 @@
     transform: rotate(7deg);
 }
 
-.awards-page--redesign .home-section--clients {
-    width: min(100% - 64px, 1280px);
-    margin: 0 auto;
-    padding: 0 0 72px;
-    background: transparent;
-}
-
-.awards-page--redesign .home-section--clients > .home-section__group {
-    width: 100%;
-    max-width: none;
-}
-
-.awards-page--redesign .home-section--clients h3 {
-    margin: 0 0 28px;
-    color: #111a3a;
-    font-size: clamp(28px, 3vw, 36px);
-    font-weight: 800;
-    letter-spacing: -.04em;
-    text-align: center;
-}
-
-.awards-page--redesign .home-section--clients h3::after {
-    display: block;
-    width: 58px;
-    height: 4px;
-    margin: 12px auto 0;
-    border-radius: 999px;
-    background: linear-gradient(90deg, #b8ddff, var(--awards-blue));
-    content: '';
-}
-
-.awards-page--redesign .home-section--clients .home-clients__row { margin-top: 12px; }
-
-.awards-page--redesign .home-section--clients .home-clients__track figure {
-    border: 1px solid #e4e7f0;
-    border-radius: 16px;
-    background: #fafbff;
-}
-
 .awards-page--redesign a:focus-visible {
     outline: 3px solid #79bdff;
     outline-offset: 4px;
@@ -526,8 +487,7 @@
 @media (max-width: 1023px) {
     .awards-page--redesign .awards-page__intro,
     .awards-page--redesign .awards-page__recognition,
-    .awards-page--redesign .awards-page__cta,
-    .awards-page--redesign .home-section--clients { width: min(100% - 48px, 900px); }
+    .awards-page--redesign .awards-page__cta { width: min(100% - 48px, 900px); }
 
     .awards-page--redesign .awards-page__intro { grid-template-columns: minmax(0, 1fr) minmax(280px, .85fr); gap: 30px; padding-block: 52px 34px; }
     .awards-page--redesign .awards-page__intro-copy h2 { font-size: clamp(32px, 4.5vw, 44px); }
@@ -543,8 +503,7 @@
     .awards-page--redesign .awards-page__banner h1 { font-size: 34px; }
     .awards-page--redesign .awards-page__intro,
     .awards-page--redesign .awards-page__recognition,
-    .awards-page--redesign .awards-page__cta,
-    .awards-page--redesign .home-section--clients { width: calc(100% - 36px); }
+    .awards-page--redesign .awards-page__cta { width: calc(100% - 36px); }
 
     .awards-page--redesign .awards-page__intro {
         grid-template-columns: minmax(0, 1fr);
@@ -599,8 +558,6 @@
     .awards-page--redesign .awards-page__cta-copy { position: relative; z-index: 1; max-width: 88%; }
     .awards-page--redesign .awards-page__cta h2 { font-size: 27px; }
     .awards-page--redesign .awards-page__cta-copy p { font-size: 13px; }
-    .awards-page--redesign .home-section--clients { padding-bottom: 48px; }
-    .awards-page--redesign .home-section--clients h3 { font-size: 27px; }
 }
 
 @media (max-width: 390px) {

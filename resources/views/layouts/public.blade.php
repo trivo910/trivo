@@ -12,6 +12,7 @@
         @yield('socialMeta')
         <link rel="preload" href="{{ asset('fonts/montserrat-latin-400.woff2') }}" as="font" type="font/woff2" crossorigin>
         @vite(['resources/css/app.css', 'resources/js/app.js'])
+        @yield('pageStyles')
     </head>
     <body class="bg-white text-black antialiased">
         <header class="site-header" x-data="{ open: false }">

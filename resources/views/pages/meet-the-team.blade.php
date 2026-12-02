@@ -121,14 +121,7 @@
                 <a class="team-page__button team-page__button--blue" href="{{ url('/contact') }}">Join our team <span aria-hidden="true">→</span></a>
             </section>
 
-            <section class="team-page__clients" aria-labelledby="team-clients-title">
-                <div class="team-page__section-heading">
-                    <p class="team-page__eyebrow">TRUSTED PARTNERSHIPS</p>
-                    <h2 id="team-clients-title">Clients we work with</h2>
-                    <span aria-hidden="true"></span>
-                </div>
-                @include('partials.home-clients', ['headingId' => 'team-clients-list-title'])
-            </section>
         </div>
+        @include('partials.home-clients', ['headingId' => 'team-clients-title'])
     </article>
 @endsection
