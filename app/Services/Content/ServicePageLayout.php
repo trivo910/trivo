@@ -203,7 +203,7 @@ class ServicePageLayout
         if ($path === '/rate-optimization') {
             $this->tabs($document, $groups, [
                 'UI/UX Design', 'Web Development', '3D Designs', 'Digital Marketing Design', 'Motion Graphics',
-            ]);
+            ], 'Motion Graphics');
         } elseif ($path === '/email-marketing') {
             $this->tabs($document, $groups, ['PPC audit services', 'Remarketing services', 'Geofencing ad services', 'Social media ad services']);
         } elseif ($path === '/graphic-design') {
@@ -2260,7 +2260,7 @@ class ServicePageLayout
     }
 
     /** Build accessible tabs using the headings and copy already stored on the page. */
-    private function tabs(DOMDocument $document, array $groups, array $labels): void
+    private function tabs(DOMDocument $document, array $groups, array $labels, ?string $selectedLabel = null): void
     {
         $matched = array_values(array_filter($groups, function (DOMElement $group) use ($labels): bool {
             $heading = (new DOMXPath($group->ownerDocument))->query('./div/*[self::h3 or self::h4]', $group)->item(0);
@@ -2268,6 +2268,16 @@ class ServicePageLayout
         }));
         if (count($matched) < 2) {
             return;
+        }
+        $selectedIndex = 0;
+        if ($selectedLabel !== null) {
+            foreach ($matched as $index => $group) {
+                $heading = (new DOMXPath($group->ownerDocument))->query('./div/*[self::h3 or self::h4]', $group)->item(0);
+                if ($heading && trim($heading->textContent) === $selectedLabel) {
+                    $selectedIndex = $index;
+                    break;
+                }
+            }
         }
         $tabs = $document->createElement('div');
         $tabs->setAttribute('class', 'home-service-tabs service-tabs');
@@ -2286,14 +2296,14 @@ class ServicePageLayout
             $button->setAttribute('role', 'tab');
             $button->setAttribute('id', 'service-tab-'.$index);
             $button->setAttribute('aria-controls', 'service-panel-'.$index);
-            $button->setAttribute('aria-selected', $index === 0 ? 'true' : 'false');
-            $button->setAttribute('tabindex', $index === 0 ? '0' : '-1');
+            $button->setAttribute('aria-selected', $index === $selectedIndex ? 'true' : 'false');
+            $button->setAttribute('tabindex', $index === $selectedIndex ? '0' : '-1');
             $list->appendChild($button);
             $group->setAttribute('class', 'home-service-tabs__panel');
             $group->setAttribute('role', 'tabpanel');
             $group->setAttribute('id', 'service-panel-'.$index);
             $group->setAttribute('aria-labelledby', 'service-tab-'.$index);
-            if ($index > 0) {
+            if ($index !== $selectedIndex) {
                 $group->setAttribute('hidden', '');
             }
             $tabs->appendChild($group);
