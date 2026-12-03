@@ -159,10 +159,62 @@ class PublicContentRenderer
 
         if ($content instanceof Page && ServicePageLayout::supports($content->path)) {
             $testimonials = $content->path === '/graphic-design' ? $this->publishedTestimonials() : [];
+            $serviceHtml = app(ServicePageLayout::class)->render($bodyHtml, $content->path, $testimonials);
+            $rateSections = [];
+            $socialIntro = null;
+            if ($content->path === '/social-media-marketing') {
+                $document = new DOMDocument('1.0', 'UTF-8');
+                $previous = libxml_use_internal_errors(true);
+                try {
+                    $document->loadHTML('<?xml encoding="UTF-8"><html><body>'.$serviceHtml.'</body></html>');
+                    $xpath = new DOMXPath($document);
+                    $intro = $xpath->query('//*[contains(concat(" ", normalize-space(@class), " "), " service-section--intro ")]')->item(0);
+                    if ($intro instanceof DOMElement) {
+                        $heading = $xpath->query('.//*[self::h2 or self::h3 or self::h4]', $intro)->item(0);
+                        $paragraph = $xpath->query('.//p[normalize-space()]', $intro)->item(0);
+                        if ($heading instanceof DOMElement && $paragraph instanceof DOMElement) {
+                            $socialIntro = ['title' => trim($heading->textContent), 'paragraph' => $document->saveHTML($paragraph)];
+                            $intro->parentNode->removeChild($intro);
+                            $root = $document->getElementsByTagName('body')->item(0)?->firstChild;
+                            if ($root instanceof DOMElement) {
+                                $serviceHtml = $document->saveHTML($root);
+                            }
+                        }
+                    }
+                } finally {
+                    libxml_clear_errors();
+                    libxml_use_internal_errors($previous);
+                }
+            }
+            if ($content->path === '/rate-optimization') {
+                $document = new DOMDocument('1.0', 'UTF-8');
+                $previous = libxml_use_internal_errors(true);
+                try {
+                    $document->loadHTML('<?xml encoding="UTF-8"><html><body>'.$serviceHtml.'</body></html>');
+                    $xpath = new DOMXPath($document);
+                    foreach (['service-section--cro-explanation', 'service-section--certified'] as $class) {
+                        $node = $xpath->query('//*[contains(concat(" ", normalize-space(@class), " "), " '.$class.' ")]')->item(0);
+                        if ($node instanceof DOMElement) {
+                            $rateSections[] = $document->saveHTML($node);
+                            $node->parentNode->removeChild($node);
+                        }
+                    }
+                    $root = $document->getElementsByTagName('body')->item(0)?->firstChild;
+                    if ($root instanceof DOMElement) {
+                        $serviceHtml = $document->saveHTML($root);
+                    }
+                } finally {
+                    libxml_clear_errors();
+                    libxml_use_internal_errors($previous);
+                }
+            }
 
             return view('pages.imported-service', [
                 'record' => $content,
-                'bodyHtml' => app(ServicePageLayout::class)->render($bodyHtml, $content->path, $testimonials),
+                'bodyHtml' => $serviceHtml,
+                'testimonials' => $testimonials,
+                'rateSections' => $rateSections,
+                'socialIntro' => $socialIntro,
             ]);
         }
 

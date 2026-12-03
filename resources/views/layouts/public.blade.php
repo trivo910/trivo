@@ -1,4 +1,4 @@
-@php($usesMarketingLayout = $__env->yieldContent('marketingLayout') === 'true' || request()->routeIs('home', 'portfolio', 'contact', 'team', 'awards', 'career', 'blog', 'blog.post', 'return-refund-policy') || request()->is('about-us') || request()->is('marketing-solutions') || \App\Services\Content\ServicePageLayout::supports(request()->path()))
+@php($usesMarketingLayout = true)
 <!DOCTYPE html>
 <html lang="en">
     <head>

@@ -9,6 +9,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\URL;
+use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -26,6 +28,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        if ($previewUrl = env('PUBLIC_PREVIEW_URL')) {
+            Vite::useHotFile(storage_path('framework/preview-vite.hot'));
+            URL::forceRootUrl($previewUrl);
+            URL::forceScheme('https');
+        }
         RateLimiter::for('admin-media-upload', fn (Request $request) => Limit::perMinute(10)->by((string) $request->user()?->getAuthIdentifier()));
         Queue::before(function (): void {
             app(SmtpConfigurator::class)->apply();

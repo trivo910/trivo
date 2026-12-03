@@ -75,3 +75,9 @@
 .bh-redesign .bh-form__privacy { margin: 12px 0 0; color: #69727d; font-size: 11px; }
 @media (max-width: 760px) { .bh-redesign .bh-form { padding: 26px; border-radius: 28px; } }
 @media (max-width: 420px) { .bh-redesign .bh-form { padding: 22px; } }
+
+/* Keep the same content grid as the career page. */
+.bh-redesign :is(.bh-container, .bh-hero__bottomline) { width: min(1240px, calc(100% - 64px)); }
+@media (max-width: 720px) {
+    .bh-redesign :is(.bh-container, .bh-hero__bottomline) { width: min(620px, calc(100% - 40px)); }
+}

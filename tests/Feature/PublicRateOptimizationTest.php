@@ -49,19 +49,25 @@ HTML;
     $response = $this->get('/rate-optimization');
     $response->assertOk()
         ->assertSee('<title>Conversion Rate Optimization | Trivo</title>', false)
-        ->assertSee('href="http://localhost:8000/rate-optimization"', false)
+        ->assertSee('rel="canonical"', false)
+        ->assertSee('Turn More Visitors')
+        ->assertSee('Where We Find Revenue Opportunities')
+        ->assertSee('A Clear Path to Better Performance')
+        ->assertSee('Illustrative trend, not client results')
         ->assertSee('service-page--rate-optimization', false)
         ->assertSee('service-section--cro-explanation', false)
         ->assertSee('service-section--certified', false)
-        ->assertSee('href="/portfolio/"', false)
         ->assertSee('Our-design-masterpieces.png')
         ->assertSee('google-experts-1024x750.jpg')
+        ->assertDontSee('More about our optimization services')
+        ->assertDontSee('Animated graphic design for digital content.')
         ->assertDontSee('What is included in our paid search marketing services?');
 
     $rendered = $response->getContent();
     expect(substr_count($rendered, '<h1'))->toBe(1)
-        ->and(substr_count($rendered, 'role="tab"'))->toBe(5)
-        ->and(substr_count($rendered, 'role="tabpanel"'))->toBe(5)
-        ->and(strpos($rendered, 'UI/UX Design'))->toBeLessThan(strpos($rendered, 'Combining search engine marketing'))
-        ->and(strpos($rendered, 'Combining search engine marketing'))->toBeLessThan(strpos($rendered, 'Real certified Google Ads professionals'));
+        ->and(strpos($rendered, 'A Clear Path to Better Performance'))->toBeLessThan(strpos($rendered, 'Combining search engine marketing'))
+        ->and(strpos($rendered, 'Combining search engine marketing'))->toBeLessThan(strpos($rendered, 'Real certified Google Ads professionals'))
+        ->and(strpos($rendered, 'Real certified Google Ads professionals'))->toBeLessThan(strpos($rendered, 'Real Results, Higher Revenue'))
+        ->and(substr_count($rendered, 'service-section--cro-explanation'))->toBe(1)
+        ->and(substr_count($rendered, 'service-section--certified'))->toBe(1);
 });

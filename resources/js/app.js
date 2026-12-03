@@ -1,5 +1,35 @@
 import Alpine from 'alpinejs';
 
+document.querySelectorAll('.smg-page').forEach((page) => {
+    const sections = page.querySelectorAll('[data-smg-reveal]');
+    if (!sections.length || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+    page.classList.add('smg-motion-ready');
+    sections.forEach((section) => observer.observe(section));
+});
+
+document.querySelectorAll('.ro-page').forEach((page) => {
+    const sections = page.querySelectorAll('[data-ro-reveal]');
+    if (!sections.length || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+    page.classList.add('ro-motion-ready');
+    sections.forEach((section) => observer.observe(section));
+});
+
 function selectServiceTab(tab) {
     const container = tab.closest('.home-service-tabs');
     if (!container) return;
