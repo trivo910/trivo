@@ -125,7 +125,6 @@
                 <div class="bh-form__honeypot" aria-hidden="true"><label>Leave this field empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
                 <div class="bh-form__top"><span>START A CONVERSATION</span><span>BAHRAIN / 2026</span></div>
                 <h3>Tell us about your goals.</h3>
-                <div class="bh-form__progress" aria-hidden="true"></div>
                 <div class="bh-form__fields">
                     <label><span>Name</span><input name="name" placeholder="Your name" autocomplete="name" maxlength="150" required></label>
                     <label><span>Work email</span><input type="email" name="email" placeholder="you@company.com" autocomplete="email" maxlength="254" required></label>

@@ -39,6 +39,13 @@ it('retains the website supplied with an audit enquiry', function () {
     expect(Lead::query()->firstOrFail()->message)->toContain('Please review', 'https://example.com');
 });
 
+it('serves the free SEO audit form from the shared audit link', function () {
+    $this->get(route('free-audit'))->assertOk()
+        ->assertSee('Free SEO Audit')
+        ->assertSee('name="phone"', false)
+        ->assertSee(route('free-audit.generate'), false);
+});
+
 it('offers the Surat page as a noindex preview', function () {
     $this->get('/preview/seo-surat')->assertNotFound();
     $this->get('/preview/seo-company-surat')->assertOk()

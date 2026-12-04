@@ -1,0 +1,85 @@
+.free-audit { background: #f4f6f8; padding: clamp(7rem, 13vw, 11rem) 1.5rem 6rem; }
+.free-audit__grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(320px, .8fr); gap: clamp(3rem, 9vw, 9rem); max-width: 1180px; margin: 0 auto; align-items: center; }
+.free-audit__eyebrow, .free-audit__form-eyebrow { margin: 0 0 1rem; color: #e5672d; font-size: .72rem; font-weight: 700; letter-spacing: .14em; }
+.free-audit h1, .free-audit h2 { color: #11243c; font-family: Montserrat, sans-serif; letter-spacing: -.045em; }
+.free-audit h1 { max-width: 630px; margin: 0; font-size: clamp(2.5rem, 5vw, 4.75rem); line-height: 1.04; }
+.free-audit__lead { max-width: 590px; margin: 1.5rem 0 0; color: #435064; font-size: 1.07rem; line-height: 1.7; }
+.free-audit__benefits { display: grid; gap: 1rem; padding: 0; margin: 2rem 0 0; list-style: none; color: #1b2d43; font-weight: 600; }
+.free-audit__benefits span { display: inline-grid; place-items: center; width: 1.35rem; height: 1.35rem; margin-right: .55rem; border-radius: 50%; background: #e5672d; color: #fff; font-size: .75rem; }
+.free-audit__form { position: relative; display: grid; gap: 1.45rem; padding: clamp(1.6rem, 4vw, 2.75rem); border-radius: 18px; background: #fff; box-shadow: 0 24px 60px rgba(17, 36, 60, .12); }
+.free-audit h2 { margin: 0; font-size: clamp(1.55rem, 2.5vw, 2.15rem); }
+.free-audit__fields { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+.free-audit__field--full { grid-column: 1 / -1; }
+.free-audit label { display: block; margin-bottom: .42rem; color: #27394e; font-size: .84rem; font-weight: 700; }
+.free-audit label span { color: #738093; font-weight: 400; }
+.free-audit input, .free-audit textarea { box-sizing: border-box; width: 100%; border: 1px solid #d4dae1; border-radius: 7px; padding: .82rem .9rem; color: #172b42; font: inherit; }
+.free-audit textarea { resize: vertical; min-height: 6.5rem; }
+.free-audit input:focus, .free-audit textarea:focus { outline: 3px solid rgba(229, 103, 45, .22); border-color: #e5672d; }
+.free-audit button { justify-self: start; border: 0; border-radius: 5px; padding: 1rem 1.25rem; background: #e5672d; color: #fff; cursor: pointer; font: inherit; font-weight: 700; }
+.free-audit button:hover { background: #c9501c; }
+.free-audit button span { margin-left: .55rem; font-size: 1.1rem; }
+.free-audit__privacy { margin: -.7rem 0 0; color: #6a7685; font-size: .76rem; line-height: 1.5; }
+.free-audit__errors { color: #b42318; line-height: 1.5; }
+.free-audit__dialog { position: fixed; inset: 0; margin: auto; box-sizing: border-box; width: min(90vw, 420px); max-height: calc(100dvh - 2rem); overflow-y: auto; border: 0; border-radius: 18px; padding: 2.5rem 2rem; text-align: center; box-shadow: 0 20px 70px rgba(17, 36, 60, .25); }
+.free-audit__dialog::backdrop { background: rgba(9, 22, 39, .65); }
+.free-audit__dialog p { color: #536174; line-height: 1.65; margin: 1rem 0 0; }
+.free-audit__dialog-actions { margin-top: 1.5rem; }
+.free-audit__dialog-actions[hidden] { display: none; }
+.free-audit__download { display: inline-block; border-radius: 5px; padding: .9rem 1.2rem; background: #1258a8; color: #fff; font-weight: 700; text-decoration: none; }
+.free-audit .free-audit__close { display: block; margin: .8rem auto 0; padding: .5rem 1rem; background: transparent; color: #435064; }
+.free-audit__spinner { width: 52px; height: 52px; margin: 0 auto 1.4rem; border: 5px solid #dce8f7; border-top-color: #1258a8; border-radius: 50%; animation: audit-spin .8s linear infinite; }
+.free-audit { background: #f5f8fd; color: #0c1224; font-family: 'Montserrat', sans-serif; }
+.free-audit__eyebrow, .free-audit__form-eyebrow { color: #0865df; }
+.free-audit h1, .free-audit h2 { color: #0c1224; font-family: 'Montserrat', sans-serif; font-weight: 700; }
+.free-audit__benefits span { background: #0865df; }
+.free-audit__form { border: 1px solid #e1e9f5; box-shadow: 0 24px 60px rgba(12, 35, 72, .10); }
+.free-audit input:focus, .free-audit textarea:focus { outline-color: rgba(8, 101, 223, .22); border-color: #0865df; }
+.free-audit button, .free-audit__download { background: #0865df; border-radius: 10px; }
+.free-audit button:hover, .free-audit__download:hover { background: #0755bd; }
+.free-audit .free-audit__close, .free-audit .free-audit__close:hover { background: transparent; color: #435064; }
+.free-audit__dialog { font-family: 'Montserrat', sans-serif; }
+.free-audit-popup { font-family: 'Montserrat', sans-serif; color: #0c1224; }
+.free-audit-popup .free-audit__form-dialog { position: fixed; inset: 0; margin: auto; padding: 0; width: min(92vw, 580px); max-height: calc(100dvh - 2rem); border: 0; border-radius: 18px; overflow-y: auto; }
+.free-audit__form-dialog::backdrop { background: rgba(9, 22, 39, .65); }
+.free-audit-popup .free-audit__form { box-shadow: none; }
+.free-audit-popup h2 { margin: 0; color: #0c1224; font-family: inherit; font-size: clamp(1.55rem, 2.5vw, 2.15rem); font-weight: 700; letter-spacing: -.045em; }
+.free-audit-popup label { display: block; margin-bottom: .42rem; color: #27394e; font-size: .84rem; font-weight: 700; }
+.free-audit-popup input:not([type="hidden"]) { box-sizing: border-box; width: 100%; border: 1px solid #d4dae1; border-radius: 7px; padding: .82rem .9rem; color: #172b42; font: inherit; }
+.free-audit-popup input:focus { outline: 3px solid rgba(8, 101, 223, .22); border-color: #0865df; }
+.free-audit-popup button, .free-audit .open-seo-audit { border: 0; border-radius: 10px; padding: 1rem 1.25rem; background: #0865df; color: white; cursor: pointer; font: inherit; font-weight: 700; }
+.free-audit .open-seo-audit { margin-top: 2rem; }
+.free-audit-popup .free-audit__form-close { position: absolute; right: 1rem; top: .75rem; padding: .3rem .6rem; background: transparent; color: #435064; font-size: 1.6rem; line-height: 1; }
+.free-audit-popup .free-audit__close { display: block; margin: .8rem auto 0; padding: .5rem 1rem; background: transparent; color: #435064; }
+.free-audit-popup .free-audit__form-dialog,
+.free-audit-popup .free-audit__dialog { border-radius: 28px; color: #0c1224; font-family: 'Montserrat', sans-serif; }
+.free-audit-popup .free-audit__form { gap: 20px; padding: 40px 36px 30px; border: 0; border-radius: 28px; }
+.free-audit-popup h2 { font-size: clamp(24px, 2.25vw, 32px); line-height: 1.15; letter-spacing: -.02em; }
+.free-audit-popup .free-audit__form-eyebrow { color: #0865df; font-size: 11px; letter-spacing: .14em; }
+.free-audit-popup label { color: #0c1224; font-size: 13px; font-weight: 600; }
+.free-audit-popup input:not([type="hidden"]) { min-height: 50px; padding: 12px 20px; border: 1px solid #e3e3e3; border-radius: 18px; color: #0c1224; font-family: inherit; font-size: 14px; }
+.free-audit-popup .free-audit__form button[type="submit"],
+.free-audit-popup .free-audit__download { box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; min-height: 50px; padding: 12px 18px; border: 0; border-radius: 16px; background: #000; color: #fff; font-family: inherit; font-size: 12px; font-weight: 700; text-transform: uppercase; text-decoration: none; cursor: pointer; }
+.free-audit-popup .free-audit__form button[type="submit"]:hover,
+.free-audit-popup .free-audit__download:hover { background: #0865df; }
+.free-audit-popup .free-audit__dialog { padding: 40px 36px 30px; }
+.free-audit-popup .free-audit__dialog p { font-size: 14px; }
+.free-audit-popup .free-audit__close { font-size: 13px; }
+.free-audit-popup :is(button, a):focus-visible { outline: 3px solid #0865df; outline-offset: 3px; }
+.free-audit-popup .free-audit__form-dialog { width: min(calc(92vw - 10px), 580px); border-radius: 40px; overflow-y: auto; background: transparent; box-shadow: 10px 10px 0 #0c1224; }
+.free-audit-popup .free-audit__form { border-radius: 40px; }
+.free-audit-popup .free-audit__fields { gap: 14px; }
+.free-audit-popup input:not([type="hidden"]) { min-height: 50px; border-color: #e1e1e8; background: #fff; font-size: 14px; }
+.free-audit-popup .free-audit__form button[type="submit"] { margin-top: 6px; }
+@keyframes audit-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .free-audit__spinner { animation-duration: 2s; } }
+@media (max-width: 800px) { .free-audit__grid { grid-template-columns: 1fr; gap: 3rem; } .free-audit { padding-top: 6rem; } }
+@media (max-width: 480px) { .free-audit__fields { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .free-audit-popup .free-audit__form, .free-audit-popup .free-audit__dialog { padding: 32px 24px 26px; } }
+@media (max-width: 480px) { .free-audit-popup .free-audit__form-dialog, .free-audit-popup .free-audit__form { border-radius: 28px; } }
+
+/* Keep public form controls consistent even on pages with their own form styles. */
+body form input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+body form textarea,
+body form select,
+body form button[type="submit"],
+body form input[type="submit"] { border-radius: 16px !important; }

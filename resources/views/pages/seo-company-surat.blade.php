@@ -16,7 +16,7 @@
                 <h1>Turn local searches into <span>real business growth.</span></h1>
                 <p class="seo-lead">Grow your visibility, attract qualified customers, and build a stronger presence on Google with a practical SEO strategy from Trivo.</p>
                 <div class="seo-actions">
-                    <a class="seo-button seo-button--dark" href="#seo-audit">Get a free SEO audit <span aria-hidden="true">↗</span></a>
+                    <a class="seo-button seo-button--dark open-seo-audit" href="{{ route('free-audit') }}" aria-haspopup="dialog" aria-controls="seo-audit-popup">Get a free SEO audit <span aria-hidden="true">→</span></a>
                     <a class="seo-text-link" href="#seo-services">Explore our services <span aria-hidden="true">→</span></a>
                 </div>
                 <div class="seo-hero__proof">

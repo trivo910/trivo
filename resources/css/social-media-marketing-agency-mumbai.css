@@ -76,3 +76,15 @@
 @media (prefers-reduced-motion: reduce) {
  .trivo-social-page *, .trivo-social-page *::before,.trivo-social-page *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+.trivo-social-page .sm-logo { filter: none; opacity: 1; }
+
+/* Match the contact page's enquiry form. */
+.trivo-social-page .sm-audit-form { gap: 13px; padding: 34px 34px 30px; border: 0; border-radius: 40px; background: #fff; box-shadow: 10px 10px 0 #0c1224; }
+.trivo-social-page .sm-audit-form > label { margin-top: 0; color: #0c1224; font-size: 13px; font-weight: 600; }
+.trivo-social-page .sm-audit-form > input:not([type="hidden"]) { box-sizing: border-box; min-height: 50px; padding: 12px 20px; border: 1px solid #e1e1e8; border-radius: 18px; background: #fff; color: #0c1224; font-size: 14px; }
+.trivo-social-page .sm-audit-form > input:not([type="hidden"]):focus { border-color: #0865df; outline: 3px solid rgba(8, 101, 223, .22); box-shadow: none; }
+main .trivo-social-page .sm-audit-form .sm-button { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 50px; padding: 12px 18px; border: 0; border-radius: 16px; background: #000; color: #fff; font-size: 12px; font-weight: 700; letter-spacing: normal; text-transform: uppercase; }
+main .trivo-social-page .sm-audit-form .sm-button:hover { background: #0865df; color: #fff; transform: none; }
+main .trivo-social-page .sm-audit-form .sm-button:focus-visible { outline: 3px solid #0865df; outline-offset: 3px; }
+@media (max-width: 760px) { .trivo-social-page .sm-audit-form { padding: 30px 21px 24px; border-radius: 28px; } }

@@ -25,7 +25,7 @@
                         <h1><span class="home-hero__dark-title"><span class="home-hero__word home-hero__word--first">Digital</span> <span class="home-hero__word home-hero__word--second">marketing</span></span><br><span class="home-hero__light-title">that drives<br>revenue.</span></h1>
                         <p>It's time for your brand to shine as we put the spotlight on it. We help attract the attention and generate the revenue your business deserves in the digital world.</p>
                         <div class="home-hero__actions" aria-label="Explore Trivo services">
-                            <a class="home-hero__cta home-hero__cta--primary" href="#home-audit" aria-label="Get a free growth audit">
+                            <a class="home-hero__cta home-hero__cta--primary open-seo-audit" href="{{ route('free-audit') }}" aria-label="Get a free growth audit" aria-haspopup="dialog" aria-controls="seo-audit-popup">
                                 <span>Get a free growth audit</span>
                                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                                     <path d="M5 12h13M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>

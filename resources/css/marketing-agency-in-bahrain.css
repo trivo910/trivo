@@ -81,3 +81,84 @@
 @media (max-width: 720px) {
     .bh-redesign :is(.bh-container, .bh-hero__bottomline) { width: min(620px, calc(100% - 40px)); }
 }
+
+/* Keep client branding in its original colors and use the site's blue palette. */
+.bh-redesign { --bh-ink: #101f40; --bh-muted: #526988; }
+.bh-redesign .bh-logo img { filter: none; opacity: 1; }
+.bh-redesign :is(.bh-hero, .bh-trust, .bh-intro, .bh-services, .bh-search, .bh-contact) :is(h1, h2, h3) { color: #10264c; }
+.bh-redesign :is(.bh-hero, .bh-trust, .bh-intro, .bh-services, .bh-search, .bh-contact) h2 span,
+.bh-redesign .bh-search-row__copy h3 span { color: #006ace; }
+.bh-redesign :is(.bh-hero, .bh-trust, .bh-intro, .bh-services, .bh-search, .bh-contact) .bh-eyebrow { color: #006ace; }
+.bh-redesign :is(.bh-hero__lead, .bh-intro__body p, .bh-section-heading__aside, .bh-search-row__copy p, .bh-contact__copy > p:not(.bh-eyebrow)) { color: #405b7b; }
+.bh-redesign .bh-service-card:not(.bh-service-card--feature) h3 { color: #10264c; }
+.bh-redesign .bh-service-card--feature h3 { color: #fff; }
+.bh-redesign .bh-pills span { color: #075aa9; background: #eaf3ff; }
+
+/* Shared treatments for sections also present on the Surat page. */
+.bh-redesign .bh-hero {
+    padding: 104px 0 30px;
+    background: radial-gradient(ellipse at 82% 35%, #e8f2ff 0, transparent 36%), linear-gradient(130deg, #fbfcff 0%, #f7f5ff 55%, #fff 100%);
+}
+.bh-redesign .bh-hero__grid { grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr); gap: 55px; min-height: 510px; }
+.bh-redesign .bh-hero__copy { padding: 0; }
+.bh-redesign .bh-hero h1 { margin: 23px 0 22px; line-height: 1.04; font-weight: 800; letter-spacing: -.045em; }
+.bh-redesign .bh-hero__lead { max-width: 590px; color: #68758a; line-height: 1.8; }
+.bh-redesign .bh-actions { align-items: center; gap: 25px; margin-top: 32px; }
+.bh-redesign .bh-hero .bh-actions a {
+    display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+    box-sizing: border-box; height: 50px; min-height: 50px; margin: 0; padding: 13px 22px;
+    border: 1px solid transparent; border-radius: 16px; background: #08090c; color: #fff;
+    box-shadow: 0 10px 24px #081a3220; font-size: 12px; font-weight: 700; line-height: 1.2;
+    letter-spacing: .06em; text-transform: uppercase; text-decoration: none;
+}
+.bh-redesign .bh-hero .bh-actions a span { margin: 0; color: inherit; font-size: inherit; }
+.bh-redesign .bh-hero .bh-actions a:hover { background: #0865df; color: #fff; transform: none; }
+.bh-redesign .bh-growth-card { border-radius: 20px; border-color: #fff; box-shadow: 0 30px 80px #305b9825; }
+.bh-redesign .bh-float-tag { border-radius: 13px; }
+.bh-redesign .bh-trust .bh-logo { border-color: #e6eaf2; border-radius: 14px; }
+.bh-redesign .bh-services, .bh-redesign .bh-contact { background: #f8faff; }
+.bh-redesign .bh-section-heading { max-width: 720px; margin: 0 auto 48px; grid-template-columns: 1fr; gap: 18px; text-align: center; }
+.bh-redesign .bh-section-heading .bh-section-index { justify-content: center; }
+.bh-redesign .bh-section-heading h2, .bh-redesign .bh-section-heading__aside { max-width: none; }
+.bh-redesign .bh-service-grid { gap: 18px; }
+.bh-redesign .bh-service-grid > .bh-service-card {
+    position: relative; min-height: 270px; overflow: hidden; padding: 30px;
+    border: 1px solid #e7ebf4; border-radius: 20px; background: #fff; color: #101936;
+    box-shadow: none;
+}
+.bh-redesign .bh-service-grid > .bh-service-card:hover { transform: translateY(-8px); box-shadow: 0 22px 50px #1d37601a; }
+.bh-redesign .bh-service-grid .bh-service-card :is(h3, p) { color: #101936; }
+.bh-redesign .bh-service-grid .bh-service-card p { color: #68758a; font-size: 13px; line-height: 1.75; }
+.bh-redesign .bh-service-grid .bh-card-number { color: #9aa7ba; }
+.bh-redesign .bh-service-grid .bh-service-icon { width: 48px; height: 48px; border-radius: 14px; background: #eaf3ff; color: #0876e8; font-size: 24px; }
+.bh-redesign .bh-service-grid .bh-service-card:nth-child(2) .bh-service-icon { color: #8a5be8; background: #f1eaff; }
+.bh-redesign .bh-service-grid .bh-service-card:nth-child(3) .bh-service-icon { color: #d99b13; background: #fff4d9; }
+.bh-redesign .bh-service-grid .bh-service-card:nth-child(4) .bh-service-icon { color: #20a879; background: #e3f8ef; }
+.bh-redesign .bh-service-grid .bh-service-card:nth-child(5) .bh-service-icon { color: #e16c8c; background: #fff0f3; }
+.bh-redesign .bh-difference { background: linear-gradient(180deg, #00508d 0%, #0063b8 52%, #0072d8 100%); }
+.bh-redesign .bh-difference__headline h2 span { color: #80baff; }
+.bh-redesign .bh-difference__headline .bh-button, .bh-redesign .bh-form__submit {
+    display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-height: 50px;
+    padding: 12px 18px; border: 0; border-radius: 16px; background: #000; color: #fff;
+    font-size: 12px; font-weight: 700; line-height: 1.2; text-transform: uppercase; text-decoration: none;
+}
+.bh-redesign .bh-difference__headline .bh-button:hover, .bh-redesign .bh-form__submit:hover { background: #0865df; color: #fff; transform: none; }
+.bh-redesign .bh-form { border: 0; border-radius: 40px; box-shadow: 10px 10px 0 #0c1224; }
+.bh-redesign .bh-form__fields label > span { color: #0c1224; font-size: 13px; font-weight: 600; }
+.bh-redesign .bh-form input:not([type=hidden]), .bh-redesign .bh-form textarea { border-color: #e1e1e8; border-radius: 18px; color: #0c1224; background: #fff; }
+.bh-redesign .bh-form :is(input:not([type=hidden]), textarea):focus { border-color: #0865df; outline: 3px solid rgba(8, 101, 223, .22); box-shadow: none; }
+.bh-redesign :is(a, button):focus-visible { outline: 3px solid #0865df; outline-offset: 3px; }
+@media (max-width: 900px) {
+    .bh-redesign .bh-hero { padding-top: 70px; }
+    .bh-redesign .bh-hero__grid { grid-template-columns: minmax(0, 1fr); gap: 45px; min-height: 0; }
+}
+@media (max-width: 760px) {
+    .bh-redesign .bh-service-grid > .bh-service-card { min-height: 235px; padding: 22px; }
+    .bh-redesign .bh-form { border-radius: 28px; }
+}
+@media (max-width: 560px) {
+    .bh-redesign .bh-hero { padding-top: 55px; }
+    .bh-redesign .bh-actions { align-items: stretch; flex-direction: column; gap: 18px; }
+    .bh-redesign .bh-hero .bh-actions a { align-self: stretch; height: auto; }
+    .bh-redesign .bh-service-grid { grid-template-columns: minmax(0, 1fr); }
+}

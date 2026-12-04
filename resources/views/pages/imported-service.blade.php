@@ -255,7 +255,7 @@
                             <span class="seo-reference-eyebrow"><i aria-hidden="true"></i> Search engine optimisation</span>
                             <h1 id="seo-reference-title">Rank higher.<br>Grow <span>organically.</span></h1>
                             <p>Our SEO experts use strategic, data-driven techniques to help your website rank higher on Google, Bing and Yahoo — attracting more organic traffic, generating leads and increasing revenue.</p>
-                            <div class="seo-reference-actions"><a class="seo-reference-button" href="{{ route('contact') }}">Start Growing with SEO <span aria-hidden="true">→</span></a></div>
+                            <div class="seo-reference-actions"><a class="seo-reference-button open-seo-audit" href="{{ route('free-audit') }}" aria-haspopup="dialog" aria-controls="seo-audit-popup">Start Growing with SEO <span aria-hidden="true">→</span></a></div>
                         </div>
                         <div class="seo-reference-art" aria-label="Illustration of a search ranking and organic traffic growth">
                             <div class="seo-reference-serp">
@@ -269,7 +269,6 @@
                         </div>
                     </div>
                 </section>
-                <section class="seo-reference-values" aria-label="SEO benefits"><div class="seo-reference-container"><span><svg aria-hidden="true"><use href="#seo-icon-chart"/></svg>Higher search rankings</span><span><svg aria-hidden="true"><use href="#seo-icon-users"/></svg>Increased website traffic</span><span><svg aria-hidden="true"><use href="#seo-icon-layers"/></svg>Better user experience</span><span><svg aria-hidden="true"><use href="#seo-icon-growth"/></svg>Long-term growth</span></div></section>
                 <section class="seo-reference-why" aria-label="Why SEO and why Trivo">
                     <div class="seo-reference-container">
                         <article class="seo-reference-why__card"><h2>Why SEO matters for your business</h2><p>SEO puts you in front of customers who are actively searching for your services. Most users click on first-page results — higher rankings mean more traffic and more trust.</p><ul><li>Increases website visibility</li><li>Builds trust and credibility</li><li>Drives organic traffic</li><li>Generates long-term results</li></ul></article>

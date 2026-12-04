@@ -102,7 +102,7 @@
 .trivo-seo-page .seo-service-card>a { position: absolute; z-index: 1; right: 25px; bottom: 22px; display: grid; place-items: center; width: 35px; height: 35px; border-radius: 50%; color: #fff; background: var(--card-accent); }
 .trivo-seo-page .seo-service-card--blue { --card-tint:#e1efff;--card-accent:#1675df; }.trivo-seo-page .seo-service-card--violet { --card-tint:#eee6ff;--card-accent:#8a5be8; }.trivo-seo-page .seo-service-card--amber { --card-tint:#fff1d2;--card-accent:#d99b13; }.trivo-seo-page .seo-service-card--mint { --card-tint:#ddf6ed;--card-accent:#20a879; }.trivo-seo-page .seo-service-card--rose { --card-tint:#ffe7ed;--card-accent:#e16c8c; }.trivo-seo-page .seo-service-card--slate { --card-tint:#e7edf5;--card-accent:#536987; }
 .trivo-seo-page .seo-service-card--violet .seo-service-card__icon { color:#8a5be8;background:#f1eaff; }.trivo-seo-page .seo-service-card--amber .seo-service-card__icon { color:#d99b13;background:#fff4d9; }.trivo-seo-page .seo-service-card--mint .seo-service-card__icon { color:#20a879;background:#e3f8ef; }.trivo-seo-page .seo-service-card--rose .seo-service-card__icon { color:#e16c8c;background:#fff0f3; }.trivo-seo-page .seo-service-card--slate .seo-service-card__icon { color:#536987;background:#edf1f7; }
-.trivo-seo-page .seo-process { color: #fff; background: radial-gradient(circle at 10% 90%,#2457a7 0,transparent 30%),linear-gradient(125deg,#101a38,#172b54); }
+.trivo-seo-page .seo-process { color: #fff; background: linear-gradient(180deg, #00508d 0%, #0063b8 52%, #0072d8 100%); }
 .trivo-seo-page .seo-process .seo-kicker { color: #8fc4ff; }
 .trivo-seo-page .seo-process__inner { display: grid; grid-template-columns: .85fr 1.15fr; gap: 100px; }
 .trivo-seo-page .seo-process h2 { margin-bottom: 20px; }.trivo-seo-page .seo-process h2 span { color: #80baff; }
@@ -199,4 +199,39 @@
 @media (prefers-reduced-motion: reduce) {
     .trivo-seo-page *, .trivo-seo-page *::before, .trivo-seo-page *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
     .trivo-seo-page [data-reveal] { opacity: 1; transform: none; }
+}
+
+/* Match the home hero and contact form controls. */
+main .trivo-seo-page .seo-hero .seo-actions a {
+    display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+    box-sizing: border-box; height: 50px; min-height: 50px; margin: 0; align-self: center;
+    padding: 13px 22px; border: 1px solid transparent; border-radius: 16px;
+    background: #08090c; color: #fff; box-shadow: 0 10px 24px #081a3220;
+    font-size: 12px; font-weight: 700; line-height: 1.2; letter-spacing: .06em;
+    text-decoration: none; text-transform: uppercase; transition: background .2s, color .2s, transform .2s, box-shadow .2s;
+}
+main .trivo-seo-page .seo-hero .seo-actions a span { margin: 0; color: inherit; }
+main .trivo-seo-page .seo-hero .seo-actions a:hover { background: #0865df; color: #fff; box-shadow: 0 12px 26px #0874d133; transform: none; }
+main .trivo-seo-page :is(.seo-process .seo-button, .seo-cta-band .seo-button, .seo-audit-form button) {
+    display: inline-flex; align-items: center; justify-content: center; gap: 14px;
+    min-height: 50px; padding: 12px 18px; border: 0; border-radius: 16px;
+    background: #000; color: #fff; font-size: 12px; font-weight: 700;
+    line-height: 1.2; letter-spacing: normal; text-transform: uppercase; text-decoration: none;
+}
+main .trivo-seo-page :is(.seo-process .seo-button, .seo-cta-band .seo-button, .seo-audit-form button):hover { background: #0865df; color: #fff; transform: none; }
+main .trivo-seo-page .seo-service-card > a { border-radius: 12px; background: #000; color: #fff; }
+main .trivo-seo-page .seo-service-card > a:hover { background: #0865df; }
+main .trivo-seo-page :is(.seo-actions a, .seo-button, .seo-service-card > a):focus-visible { outline: 3px solid #0865df; outline-offset: 3px; }
+main .trivo-seo-page .seo-audit-form { border: 0; border-radius: 40px; background: #fff; box-shadow: 10px 10px 0 #0c1224; }
+main .trivo-seo-page .seo-audit-form label { color: #0c1224; font-size: 13px; font-weight: 600; }
+main .trivo-seo-page .seo-audit-form :is(input:not([type="hidden"]), textarea) {
+    min-height: 50px; padding: 12px 20px; border: 1px solid #e1e1e8;
+    border-radius: 18px; background: #fff; color: #0c1224; font-size: 14px;
+}
+main .trivo-seo-page .seo-audit-form textarea { min-height: 106px; }
+main .trivo-seo-page .seo-audit-form :is(input:not([type="hidden"]), textarea):focus { border-color: #0865df; outline: 3px solid rgba(8, 101, 223, .22); box-shadow: none; }
+@media (max-width: 760px) {
+    main .trivo-seo-page .seo-audit-form { border-radius: 28px; }
+    main .trivo-seo-page .seo-hero .seo-actions { align-items: stretch; }
+    main .trivo-seo-page .seo-hero .seo-actions a { align-self: stretch; height: auto; }
 }
