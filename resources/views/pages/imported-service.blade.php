@@ -33,7 +33,6 @@
             <div class="email-growth__plane">➤</div><div class="email-growth__screen"><strong>Email Campaign</strong><div class="email-growth__dashboard"><div class="email-growth__mail">✉</div><div class="email-growth__chart"><i></i><i></i><i></i><i></i><i></i></div><div class="email-growth__metrics"><small>Open Rate <b>17.69% ↑</b></small><small>Click Rate <b>4.82% ↑</b></small><small>Conversion <b>3.21% ↑</b></small></div></div></div><div class="email-growth__base"></div>
         </div>
     </section>
-    <div class="email-growth__logos" aria-label="Clients"><span>SANJARI <small>RECYCLING</small></span><span>PollaTech</span><span>AL BUSHRA</span><span>MUMBAI DARSHAN</span><span>STOCKSOVET</span><span>Stopp<span>Over</span></span></div>
     <div class="email-growth__stats"><div><i>✉</i><p><strong>10M+</strong><span>Emails Delivered</span></p></div><div><i>♧</i><p><strong>400+</strong><span>Businesses Served</span></p></div><div><i>▥</i><p><strong>84%</strong><span>Brands Use Email</span></p></div><div><i>☆</i><p><strong>4.8★</strong><span>Google Rating</span></p></div></div>
     <section class="email-growth__services" id="email-services"><div class="email-growth__heading"><span>OUR EMAIL MARKETING SERVICES</span><h2>Types of Email Campaigns We Create</h2></div><div class="email-growth__cards">@foreach($campaigns as [$icon, $title, $copy])<article><i aria-hidden="true">{{ $icon }}</i><h3>{{ $title }}</h3><p>{{ $copy }}</p></article>@endforeach</div></section>
     <section class="email-growth__why"><div class="email-growth__envelope" aria-hidden="true"><div>＠</div><span>✉</span><b>➤</b></div><div><h2>Why Choose Trivo for<br>Email Marketing?</h2><ul>@foreach(['Targeted and personalized campaigns', 'High-converting, brand-aligned email designs', 'Automated email sequences that save time', 'Audience segmentation for better engagement', 'A/B testing to improve open and click-through rates', 'Detailed performance tracking and actionable insights'] as $benefit)<li>{{ $benefit }}</li>@endforeach</ul></div></section>
@@ -141,8 +140,7 @@
             ['⬡', 'Packaging Design', 'Creative and market-ready packaging that stands out.'],
         ];
         $gdLogos = [['Sanjari-2.png', 'Sanjari'], ['Polla-Tech.png', 'Polla Tech'], ['Al-Bushra.png', 'Al Bushra'], ['Mumbai-Darshan.png', 'Mumbai Darshan'], ['Stock-Sovet.png', 'Stock Sovet'], ['Stop-Over.png', 'Stop Over']];
-        $gdProjects = [['Luhaif Perfumes', 'Luhaif-Thumbnail.png', '/luhaif-perfumes'], ['Mumbai Darshan', 'Mumbai-Thumbnail.png', '/mumbai-darshan'], ['Sell Sold', 'Sell-Sold-Thumbnail.png', '/sell-sold']];
-        $gdReviews = $testimonials ?? [];
+        $gdReviews = config('home-testimonials', []);
         $gdExpertise = [
             ['identity', 'Brand Identity Design', 'Craft a unique and memorable brand presence with logos, colour schemes, and typography that define your identity.'],
             ['social', 'Social Media Graphics', 'Connect with your audience through eye-catching posts, banners, and advertising creatives.'],
@@ -176,7 +174,7 @@
                 <div class="gd-tool"><img src="{{ asset('wp-content/uploads/2025/08/canva-icon.png') }}" alt="Canva"><strong>Canva</strong><span>Creative content</span></div>
             </div>
         </section>
-        <section class="gd-work gd-wrap"><div class="gd-work__copy"><span>OUR WORK</span><h2>Featured<br>Design Projects</h2><p>A glimpse of our creative work that has helped brands stand out, engage better and grow faster.</p><a class="gd-button gd-button--dark" href="{{ route('portfolio') }}">View Full Portfolio <span>→</span></a></div><div class="gd-projects" aria-label="Featured projects">@foreach ($gdProjects as [$name, $image, $path])<a href="{{ url($path) }}"><img src="{{ asset('wp-content/uploads/2026/05/'.$image) }}" alt="{{ $name }} project" loading="lazy"><span>{{ $name }}</span></a>@endforeach</div></section>
+        @include('partials.featured-design-projects', ['headingId' => 'graphic-design-projects-title'])
         <section class="gd-why gd-wrap"><div><h2>Why Choose Trivo<br>for Graphic Design?</h2><ul>@foreach (['Creative, brand-focused approach', 'Designs that drive engagement and conversions', 'Experienced and multi-skilled design team', 'Timely delivery with quality assurance', 'Scalable solutions for all design needs'] as $point)<li>{{ $point }}</li>@endforeach</ul></div><div class="gd-why__art" aria-hidden="true"><span>✒</span></div><div class="gd-why__values"><p><i>☆</i><strong>Creative Excellence</strong></p><p><i>↗</i><strong>Engaging Design</strong></p><p><i>◎</i><strong>Timely Delivery</strong></p></div></section>
         <section class="gd-cta gd-wrap service-bottom-cta"><div aria-hidden="true">◇</div><div><h2>Let’s Create Something<br>Amazing Together</h2><p>From brand identity to campaign creatives, we design visuals that make an impact. Tell us about your project.</p></div><a class="gd-button gd-button--light" href="{{ route('contact') }}">Start Your Project <span>→</span></a></section>
         @if ($gdReviews !== [])
@@ -228,7 +226,6 @@
                     <div class="paid-search-hero__ads-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path fill="#4285f4" d="M23 6a7 7 0 0 1 10 3l11 20a7 7 0 1 1-12 7L21 16a7 7 0 0 1 2-10Z"/><path fill="#fbbc04" d="M18 9a7 7 0 0 1 12 7L17 39A7 7 0 1 1 5 32Z"/><circle fill="#34a853" cx="11" cy="35" r="7"/></svg></div>
                     <div class="paid-search-hero__chart" aria-hidden="true"><svg viewBox="0 0 160 100" fill="none"><path d="M8 83H152M8 58H152M8 33H152" stroke="#e4edfa"/><path d="M18 77h12V66H18zm24 0h12V57H42zm24 0h12V48H66zm24 0h12V35H90zm24 0h12V24h-12z" fill="#4885ff"/><path d="m12 72 35-31 25 9 37-26 29-16m-13 1 13-1-2 13" stroke="#27c86c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
                 </div>
-                <div class="paid-search-hero__ticker" aria-label="Paid search advantages"><div class="paid-search-hero__ticker-track"><span><i aria-hidden="true">◎</i> SEARCH WITH INTENT</span><span><i aria-hidden="true">◇</i> SMARTER SPEND</span><span><i aria-hidden="true">▥</i> MEASURABLE GROWTH</span><span><i aria-hidden="true">☆</i> REAL RESULTS</span></div></div>
             @else
                 <h1>{{ $record->title }}</h1>
             @endif

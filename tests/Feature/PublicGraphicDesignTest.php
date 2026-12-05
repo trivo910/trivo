@@ -6,6 +6,15 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
 
+it('shows the featured design projects on the home page', function () {
+    $this->get('/')->assertOk()
+        ->assertSee('home-featured-projects-title', false)
+        ->assertSee('Luhaif Perfumes project')
+        ->assertSee('Mumbai Darshan project')
+        ->assertSee('Sell Sold project')
+        ->assertSee('View Full Portfolio');
+});
+
 it('renders the redesigned graphic design sections without the duplicate legacy layout', function () {
     $html = <<<'HTML'
 <h1>Graphic Design</h1>
@@ -85,9 +94,11 @@ HTML;
         ->assertSee('Designs Backed by Insights')
         ->assertSee('Photoshop')
         ->assertSee('What Our Happy Customers Are Saying')
-        ->assertSee('A published graphic design review.')
-        ->assertSee('Client Example')
-        ->assertSee('Brand Director')
+        ->assertSee('Working with Trivo IT Solution transformed our business!')
+        ->assertSee('Parwez Alam')
+        ->assertSee('Muhammad Imran')
+        ->assertSee('Ronak Patel')
+        ->assertSee('Mustak Panwar')
         ->assertSee('Featured')
         ->assertSee('Why Choose Trivo')
         ->assertSee('Let’s Create Something')

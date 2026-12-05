@@ -247,37 +247,9 @@
                     </ul>
                 </section>
 
-                <section class="home-showcase">
-                    <div class="home-section__group home-section__group--customer-overline">
-                        <h6>Our Customers Are Some Of The World’s...</h6>
-                    </div>
-                    <div class="home-section__group home-section__group--fastest">
-                        <h3>Fastest growing companies</h3>
-                        @if(count($caseStudies) > 0)
-                            <div class="home-case-study-carousel" role="region" aria-label="Featured client case studies">
-                                <button class="home-case-study-carousel__arrow home-case-study-carousel__arrow--previous" type="button" aria-label="Previous case studies" data-carousel-direction="-1">‹</button>
-                                <div class="home-case-studies-viewport">
-                                    <div class="home-case-studies" id="home-case-studies-track" role="list">
-                                        @foreach($caseStudies as $caseStudy)
-                                            <article class="home-case-study" role="listitem">
-                                                <a class="home-case-study__link" href="{{ url($caseStudy['path']) }}">
-                                                    <img src="{{ $caseStudy['image'] }}" alt="{{ $caseStudy['title'] }}" loading="lazy" decoding="async">
-                                                </a>
-                                                <p class="home-case-study__date">{{ $caseStudy['date'] }}</p>
-                                                <h4><a href="{{ url($caseStudy['path']) }}">{{ $caseStudy['title'] }}</a></h4>
-                                            </article>
-                                        @endforeach
-                                    </div>
-                                </div>
-                                <button class="home-case-study-carousel__arrow home-case-study-carousel__arrow--next" type="button" aria-label="Next case studies" data-carousel-direction="1">›</button>
-                                <div class="home-case-study-pagination" role="group" aria-label="Choose a case study slide">
-                                    <button class="home-case-study-pagination__button" type="button" aria-label="Go to case study slide 1" aria-controls="home-case-studies-track" data-slide-index="0" aria-current="true"></button>
-                                </div>
-                            </div>
-                        @endif
-                        <a href="{{ route('portfolio') }}">View all</a>
-                    </div>
-                </section>
+                <div class="home-showcase gd-page">
+                    @include('partials.featured-design-projects', ['headingId' => 'home-featured-projects-title'])
+                </div>
                 @include('partials.home-enquiry', ['variant' => 'audit'])
 
                 <section class="home-section home-section--results home-results--premium" aria-labelledby="home-results-title">
@@ -315,22 +287,12 @@
                                 <span>Average Traffic Increase for Clients</span>
                             </div>
                             <div class="home-results__testimonials">
-                                <blockquote class="home-results__testimonial">
-                                    <p>Working with Trivo IT Solution transformed our business! Their tailored strategy boosted our online presence, SEO, and social media engagement. We saw a significant rise in website traffic and lead generation within months. Highly professional and detail-oriented team!</p>
-                                    <footer><cite>Parwez Alam</cite></footer>
-                                </blockquote>
-                                <blockquote class="home-results__testimonial">
-                                    <p>We are happy with Trivo IT Solution. They are doing a great job for us far beyond our expectations. We contracted them with a goal to become an online supplier for travel agencies and they fulfilled it very nicely.</p>
-                                    <footer><cite>Muhammad Imran</cite><span>CEO &amp; Founder</span></footer>
-                                </blockquote>
-                                <blockquote class="home-results__testimonial">
-                                    <p>I am very grateful to the Trivo IT Solution team and mostly to Mr. Kashif Khan. He helped us select the proper product as per our needs. Proud to say my portal was developed and designed by Trivo IT Solution.</p>
-                                    <footer><cite>Ronak Patel</cite><span>Director, United Air Travel &amp; Tours London UK</span></footer>
-                                </blockquote>
-                                <blockquote class="home-results__testimonial">
-                                    <p>I had a fantastic experience with Trivo. Their team was professional, creative, and responsive, tailoring a marketing strategy that boosted our engagement and sales. They provided clear communication and valuable insights throughout the process. Highly recommend them for any business looking to enhance their marketing efforts!</p>
-                                    <footer><cite>Mustak Panwar</cite></footer>
-                                </blockquote>
+                                @foreach (config('home-testimonials') as $testimonial)
+                                    <blockquote class="home-results__testimonial">
+                                        <p>{{ $testimonial['quote'] }}</p>
+                                        <footer><cite>{{ $testimonial['title'] }}</cite>@if ($testimonial['role'])<span>{{ $testimonial['role'] }}</span>@endif</footer>
+                                    </blockquote>
+                                @endforeach
                             </div>
                         </div>
                     </div>
