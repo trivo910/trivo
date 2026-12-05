@@ -18,6 +18,9 @@ class EnquiryController extends Controller
             $form = $request->string('form')->toString();
             $lead = Lead::query()->create([
                 ...$request->safe()->only(['name', 'email', 'phone', 'company', 'message']),
+                'message' => $request->filled('site_url')
+                    ? trim(($request->input('message') ?? '')."\nWebsite: ".$request->input('site_url'))
+                    : $request->input('message'),
                 'service' => match ($form) {
                     'audit' => 'Free marketing audit',
                     'proposal' => 'Marketing proposal',

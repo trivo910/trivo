@@ -6,7 +6,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
 
-it('renders the graphic design sections, banner and published testimonials', function () {
+it('renders the redesigned graphic design sections without the duplicate legacy layout', function () {
     $html = <<<'HTML'
 <h1>Graphic Design</h1>
 <h2>Designs Without Limits</h2>
@@ -80,26 +80,25 @@ HTML;
 
     $response = $this->get('/graphic-design');
     $response->assertOk()
-        ->assertSee('graphic-design-hero__collage', false)
-        ->assertSee('Get Stunning Designs Today!')
-        ->assertSee('Award Winning Agency')
-        ->assertSee('Connect our experts')
-        ->assertSee('2,120,240,368')
-        ->assertSee('service-section--brand-intro', false)
-        ->assertSee('service-section--why-choose', false)
-        ->assertSee('service-design-banner', false)
-        ->assertSee('Average increase in sales for our clients')
-        ->assertSee('Google and Facebook-certified team')
-        ->assertSee('Results improved compared to previous agencies')
-        ->assertSee('graphic-design-reviews', false)
+        ->assertSee('Creative Designs')
+        ->assertSee('End-to-End Design Solutions for Every Brand Need')
+        ->assertSee('Designs Backed by Insights')
+        ->assertSee('Photoshop')
+        ->assertSee('What Our Happy Customers Are Saying')
         ->assertSee('A published graphic design review.')
         ->assertSee('Client Example')
         ->assertSee('Brand Director')
-        ->assertSee('View all reviews')
+        ->assertSee('Featured')
+        ->assertSee('Why Choose Trivo')
+        ->assertSee('Let’s Create Something')
+        ->assertDontSee('service-design-banner', false)
+        ->assertDontSee('2,120,240,368')
         ->assertDontSee('This draft review must stay private.');
 
     $html = $response->getContent();
     expect(substr_count($html, '<h1'))->toBe(1)
-        ->and(strpos($html, 'Fast Delivery'))->toBeLessThan(strpos($html, 'service-design-banner'))
-        ->and(strpos($html, 'service-design-banner'))->toBeLessThan(strpos($html, 'Our Expertise'));
+        ->and(strpos($html, 'gd-services'))->toBeLessThan(strpos($html, 'gd-work'))
+        ->and(strpos($html, 'gd-work'))->toBeLessThan(strpos($html, 'gd-why'))
+        ->and(strpos($html, 'gd-why'))->toBeLessThan(strpos($html, 'gd-cta'));
+    expect(strpos($html, 'gd-cta'))->toBeLessThan(strpos($html, 'gd-reviews'));
 });

@@ -62,6 +62,11 @@ class HomeController extends Controller
         return $this->page('/contact', 'pages.contact', $renderer);
     }
 
+    public function freeAudit(): View
+    {
+        return view('pages.free-audit');
+    }
+
     public function thankYou(): View
     {
         return view('pages.thank-you');

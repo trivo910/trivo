@@ -198,36 +198,6 @@
         </div>
     </section>
 
-    {{-- CLIENTS --}}
-    @php
-        $seoClients = [
-            ['Sanjari-2.png', 'Sanjari'],
-            ['Polla-Tech.png', 'Polla Tech'],
-            ['Al-Bushra.png', 'Al Bushra'],
-            ['Mumbai-Darshan.png', 'Mumbai Darshan'],
-            ['Stock-Sovet.png', 'Stock Sovet'],
-            ['Stop-Over.png', 'Stop Over'],
-            ['Quba-Dates.png', 'Quba Dates'],
-            ['Medikash.png', 'Medikash'],
-            ['MYVN.png', 'MYVN'],
-            ['Al-Arafat.png', 'Al-Arafat'],
-            ['Al-Rida.png', 'Al-Rida'],
-            ['Gulshan-Tours.png', 'Gulshan Tours'],
-            ['Global-Duniya.png', 'Global Duniya'],
-        ];
-    @endphp
-    <section class="seo-clients" aria-labelledby="seo-clients-title">
-        <div class="seo-container">
-            <div class="seo-section-heading seo-section-heading--compact">
-                <span class="seo-kicker">Trusted by growing businesses</span>
-                <h2 id="seo-clients-title">Clients We Work With</h2>
-            </div>
-            <div class="seo-clients__track" aria-label="Trivo clients">
-                @foreach ($seoClients as [$image, $name])
-                    <div class="seo-client-logo"><img src="{{ asset('wp-content/uploads/2026/03/'.$image) }}" alt="{{ $name }}" width="300" height="135" loading="lazy"></div>
-                @endforeach
-            </div>
-        </div>
-    </section>
+    @include('partials.home-clients', ['headingId' => 'seo-clients-title'])
 </article>
 @endsection

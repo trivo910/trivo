@@ -23,7 +23,7 @@ $commerce = ['Product Image Optimization','Product Page Schema Markups','Optimiz
  <h1>SEO Company in Mumbai</h1>
  <h2>Applying dependable SEO techniques to generate<br class="ms-desktop"> qualified leads and customers.</h2>
  <p>We implement successful, efficient SEO to help businesses grow</p>
- <form class="ms-audit" action="{{ route('contact') }}" method="get"><label class="sr-only" for="ms-website">Website</label><input id="ms-website" name="website" placeholder="www.website.com"><button>GET FREE AUDIT</button></form>
+ <form class="ms-audit" action="{{ route('free-audit') }}" method="get" data-audit-website-form><label class="sr-only" for="ms-website">Website</label><input id="ms-website" name="url" type="text" inputmode="url" maxlength="2048" placeholder="www.website.com" required></form>
  <div class="ms-awards">@foreach($awardImages as $src)<img src="{{ $src }}" alt="Search marketing award" width="140" height="45">@endforeach</div>
  <div class="ms-metrics">@foreach([['1.2B+','Organic Sessions'],['29M+','Leads Generated'],['130+','Case Studies'],['50+','Awards & Recognitions']] as [$number,$label])<div><span class="ms-icon"><svg viewBox="0 0 24 24"><path d="{{ $paths[$icons[$loop->index]] }}"/></svg></span><strong>{{ $number }}</strong><small>{{ $label }}</small></div>@endforeach</div>
 </section>

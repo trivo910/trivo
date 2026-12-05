@@ -1,5 +1,35 @@
 import Alpine from 'alpinejs';
 
+document.querySelectorAll('.smg-page').forEach((page) => {
+    const sections = page.querySelectorAll('[data-smg-reveal]');
+    if (!sections.length || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+    page.classList.add('smg-motion-ready');
+    sections.forEach((section) => observer.observe(section));
+});
+
+document.querySelectorAll('.ro-page').forEach((page) => {
+    const sections = page.querySelectorAll('[data-ro-reveal]');
+    if (!sections.length || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+    page.classList.add('ro-motion-ready');
+    sections.forEach((section) => observer.observe(section));
+});
+
 function selectServiceTab(tab) {
     const container = tab.closest('.home-service-tabs');
     if (!container) return;
@@ -265,6 +295,120 @@ document.querySelectorAll('[data-career-video]').forEach((container) => {
 });
 
 
+const seoAuditPopup = document.getElementById('seo-audit-popup');
+document.querySelectorAll('[data-audit-website-form]').forEach((form) => {
+    form.addEventListener('submit', (event) => {
+        const website = form.querySelector('[name="url"]');
+        const reportUrl = seoAuditPopup?.querySelector('[name="url"]');
+        if (!(website instanceof HTMLInputElement) || !(reportUrl instanceof HTMLInputElement)) return;
+        const value = website.value.trim();
+        const normalized = value && !/^[a-z][a-z\d+.-]*:\/\//i.test(value) ? `https://${value}` : value;
+        website.value = normalized;
+        if (!seoAuditPopup || typeof seoAuditPopup.showModal !== 'function') return;
+        event.preventDefault();
+        reportUrl.value = normalized;
+        if (!seoAuditPopup.open) seoAuditPopup.showModal();
+    });
+});
+document.addEventListener('click', (event) => {
+    const trigger = event.target.closest('.open-seo-audit, [data-open-seo-audit]');
+    if (!trigger || !seoAuditPopup || typeof seoAuditPopup.showModal !== 'function') return;
+    event.preventDefault();
+    if (!seoAuditPopup.open) seoAuditPopup.showModal();
+});
+seoAuditPopup?.querySelector('[data-audit-form-close]')?.addEventListener('click', () => seoAuditPopup.close());
+
+let auditObjectUrl = null;
+let auditGenerating = false;
+document.querySelectorAll('[data-audit-download]').forEach((form) => {
+    if (!(form instanceof HTMLFormElement)) return;
+    const dialog = document.querySelector('[data-audit-dialog]');
+    const errors = form.querySelector('[data-audit-errors]');
+    const submit = form.querySelector('[type="submit"]');
+    const spinner = dialog?.querySelector('[data-audit-spinner]');
+    const title = dialog?.querySelector('#audit-dialog-title');
+    const description = dialog?.querySelector('#audit-dialog-description');
+    const actions = dialog?.querySelector('[data-audit-actions]');
+    const download = dialog?.querySelector('[data-audit-file]');
+    const close = dialog?.querySelector('[data-audit-close]');
+    if (!dialog || typeof dialog.showModal !== 'function' || !errors || !submit || !spinner || !title || !description || !actions || !download || !close) return;
+
+    form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (submit.disabled || auditGenerating || dialog.open) return;
+        errors.hidden = true;
+        errors.textContent = '';
+        submit.disabled = true;
+        form.setAttribute('aria-busy', 'true');
+        auditGenerating = true;
+        spinner.hidden = false;
+        actions.hidden = true;
+        title.textContent = 'Generating your report';
+        description.textContent = 'We’re checking your website and preparing your PDF. This can take a few minutes; please keep this page open.';
+        dialog.showModal();
+        try {
+            // Read the attribute directly: named form controls can shadow DOM properties.
+            const action = form.getAttribute('action');
+            if (!action || action === 'undefined') throw new Error('The report form is not configured. Please refresh the page and try again.');
+            const target = new URL(action, window.location.href);
+            if (target.origin !== window.location.origin || !['http:', 'https:'].includes(target.protocol)) {
+                throw new Error('The report form is not configured. Please refresh the page and try again.');
+            }
+            const response = await fetch(target.href, {
+                method: 'POST',
+                body: new FormData(form),
+                headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+                credentials: 'same-origin',
+            });
+            if (!response.ok) {
+                let message = 'Your report could not be generated. Please try again.';
+                if (response.status === 419) message = 'Your session expired. Refresh the page and try again.';
+                else if (response.status === 429) message = 'Too many requests. Please wait a moment and try again.';
+                else if ((response.headers.get('content-type') || '').includes('application/json')) {
+                    const data = await response.json();
+                    message = Object.values(data.errors || {}).flat().join(' ') || data.message || message;
+                }
+                throw new Error(message);
+            }
+            if (!(response.headers.get('content-type') || '').toLowerCase().includes('application/pdf')) {
+                throw new Error('The report was not returned. Please try again.');
+            }
+            const blob = await response.blob();
+            auditObjectUrl = URL.createObjectURL(blob);
+            const filename = /filename="?([^";]+)"?/i.exec(response.headers.get('content-disposition') || '')?.[1];
+            download.href = auditObjectUrl;
+            download.download = filename ? filename.replace(/[^a-zA-Z0-9._-]/g, '-') : 'seo-audit.pdf';
+            form.querySelectorAll('input:not([type="hidden"]), textarea').forEach((field) => { field.value = ''; });
+            if (seoAuditPopup?.open) seoAuditPopup.close();
+            spinner.hidden = true;
+            title.textContent = 'Your report is ready';
+            description.textContent = 'Your SEO audit is ready to download.';
+            actions.hidden = false;
+            download.focus();
+        } catch (error) {
+            dialog.close();
+            errors.textContent = error instanceof Error && error.message !== 'Failed to fetch' ? error.message : 'Unable to connect. Please check your connection and try again.';
+            errors.hidden = false;
+        } finally {
+            auditGenerating = false;
+            submit.disabled = false;
+            form.removeAttribute('aria-busy');
+        }
+    });
+});
+
+const auditStatusDialog = document.querySelector('[data-audit-dialog]');
+auditStatusDialog?.addEventListener('cancel', (event) => { if (auditGenerating) event.preventDefault(); });
+auditStatusDialog?.querySelector('[data-audit-close]')?.addEventListener('click', () => auditStatusDialog.close());
+auditStatusDialog?.querySelector('[data-audit-file]')?.addEventListener('click', () => auditStatusDialog.close());
+auditStatusDialog?.addEventListener('close', () => {
+    if (auditObjectUrl) {
+        const urlToRelease = auditObjectUrl;
+        auditObjectUrl = null;
+        setTimeout(() => URL.revokeObjectURL(urlToRelease), 60000);
+    }
+});
+
 document.querySelectorAll('[data-home-enquiry]:not([data-lead-form])').forEach((form) => {
     form.addEventListener('submit', (event) => {
         event.preventDefault();
@@ -525,19 +669,6 @@ if (premiumResults instanceof HTMLElement) {
         observer.observe(premiumResults);
     }
 }
-
-document.querySelectorAll('[data-home-enquiry]').forEach((form) => {
-    const inputs = [...form.querySelectorAll('.home-enquiry__fields input')];
-    if (inputs.length === 0) return;
-
-    const updateProgress = () => {
-        const filled = inputs.filter((input) => input.value.trim() !== '').length;
-        form.style.setProperty('--progress', `${35 + 65 * filled / inputs.length}%`);
-    };
-
-    inputs.forEach((input) => input.addEventListener('input', updateProgress));
-    updateProgress();
-});
 
 let horizontalCarouselId = 0;
 

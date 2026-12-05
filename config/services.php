@@ -2,6 +2,8 @@
 
 return [
 
+    'pagespeed' => ['key' => env('GOOGLE_PSI_API_KEY')],
+
     /*
     |--------------------------------------------------------------------------
     | Third Party Services

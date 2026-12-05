@@ -1,42 +1,141 @@
-﻿@extends('layouts.public')
-@section('title', $record->seo_title ?: 'Marketing Agency in Bahrain | Trivo')
+@extends('layouts.public')
+
+@section('title', $record->seo_title ?: $record->title.' | Trivo')
 @section('description', $record->seo_description ?: '')
 @section('canonical', $record->canonical_url ?: request()->url())
 @section('robots', $record->robots ?: config('seo.default_robots'))
+
+@section('pageStyles')
+    @vite('resources/css/marketing-agency-in-bahrain.css')
+@endsection
+
 @section('content')
-<article class="bahrain-page paid-search-page">
-<header class="bh-title"><h1>Marketing Agency in Bahrain</h1></header>
-<div class="bh-wrap">
-<section class="bh-hero">
-<div><h2>Your Trusted Marketing Agency<br class="bh-desktop"> in Bahrain for Growth That Matters</h2><p>From digital marketing and SEO to extensive social media campaigns, Trivo helps Bahrain-based businesses grow with strategies built for real results. We understand the Bahrain market competition, and that every brand needs more than just online visibility — it needs clarity, consistency and smart execution. Our team combine creativity with data-driven planning to bring you campaigns that not only attract attention but also convert into measurable business results. Whether you’re looking to build up your presence in Manama, expand into new markets or build a stronger brand identity, Trivo provides the skill and direction you need to move ahead with confidence.</p></div>
-<form class="bh-form" data-lead-form method="POST" action="{{ route('enquiries.store') }}" aria-label="Get in touch about marketing in Bahrain">
-@csrf
-<input type="hidden" name="form" value="contact">
-@include('partials.enquiry-errors', ['formKey' => 'contact'])
-@include('partials.enquiry-honeypot')
-<label class="sr-only" for="bh-name">Name</label><input id="bh-name" name="name" placeholder="Name" autocomplete="name" maxlength="150" value="{{ old('form') === 'contact' ? old('name') : '' }}" required>
-<label class="sr-only" for="bh-email">Email</label><input id="bh-email" type="email" name="email" placeholder="Email" autocomplete="email" maxlength="254" value="{{ old('form') === 'contact' ? old('email') : '' }}" required>
-<label class="sr-only" for="bh-company">Company name</label><input id="bh-company" name="company" placeholder="Company name" autocomplete="organization" maxlength="255" value="{{ old('form') === 'contact' ? old('company') : '' }}">
-<label class="sr-only" for="bh-phone">Phone number</label><input id="bh-phone" type="tel" name="phone" placeholder="Phone number" autocomplete="tel" maxlength="50" value="{{ old('form') === 'contact' ? old('phone') : '' }}" required>
-<label class="sr-only" for="bh-message">What can we help you with?</label><textarea id="bh-message" name="message" placeholder="What can we help you with?" maxlength="10000" required>{{ old('form') === 'contact' ? old('message') : '' }}</textarea>
-<button type="submit">GET IN TOUCH &nbsp; →</button>
-</form></section>
-<section class="bh-market bh-split"><div><h2>Marketing in Bahrain Needs Speed,<br class="bh-desktop"> Strategy &amp; Local Understanding</h2><p>Bahrain’s digital landscape is moving fast. Customers rely on search engines, social platforms and online reviews before making any decision. Businesses that adapt quickly grow faster — and this is where Trivo plays a powerful role.</p><p>As a trusted <strong>marketing agency in Bahrain</strong>, we help brands visibility, trust and transparent through strategies customize the local market. Whether you’re a startup in Manama, a retail brand, a restaurant, a corporate service provider or an online store, we create marketing campaigns that match the way your audience behaves.</p></div><img src="{{ asset('wp-content/uploads/2026/03/Marketing-in-Bahrain.png') }}" alt="Marketing strategy and business growth in Bahrain" width="500" height="420" loading="lazy"></section>
-<section class="bh-services"><h2>Complete Digital Marketing Solutions for Bahrain-Based Brands</h2><p>Trivo combines creativity with performance-focused planning. Our goal is simple — growth that reflects in your real business numbers.</p><h3>Services List</h3><div class="bh-service-grid">
-@foreach([
-['Digital Marketing in Bahrain','Result-driven campaigns using Google Ads, Meta Ads, landing pages and analytics. Built for visibility, leads and measurable conversions.'],
-['SEO in Bahrain','As a leading SEO company for Bahrain, we help you appear exactly when customers are searching for services like yours.'],
-['Social Media Marketing','Engaging content, powerful designs, and targeted ad campaigns across Instagram, Facebook, LinkedIn, and TikTok.'],
-['Content Creation & Brand Communication','High-quality storytelling that builds authority and trust.'],
-['Website Design & Funnel Optimization','Fast, responsive, and conversion-friendly websites built for Bahrain’s audience behaviour.']
-] as [$title,$copy])<article><h4>{{ $loop->iteration }}. {{ $title }}</h4><p>{{ $copy }}</p></article>@endforeach
-</div></section>
-<section class="bh-seo-intro"><h2>SEO Services in Bahrain That Make Your Business Impossible to Ignore</h2><p>When customers in Bahrain search online — your business should be the first name they find. Our SEO team focuses on sustainable growth through search visibility, content authority and technically strong websites.</p><p>But today’s SEO is not just about keywords. It is shaped by <strong>three major forces: AEO, GEO and AI-Driven SEO.</strong></p></section>
-<section class="bh-seo bh-split"><div><h2>AEO – Answer Engine Optimization</h2><p>Search behaviour is changing. People ask direct questions on Google, ChatGPT, Siri, Gemini and other platforms. AEO helps your business become the answer. We optimize your site for:</p><ul><li>Rich answers</li><li>Featured snippets</li><li>FAQ visibility</li><li>Conversational search intent</li><li>Voice queries</li></ul><p>This increases your chances of getting featured on AI platforms and search engines instantly — driving higher trust and more organic clicks.</p></div><img src="{{ asset('wp-content/uploads/2026/03/AEO.png') }}" alt="Answer engine optimization analysis" width="440" height="350" loading="lazy"></section>
-<section class="bh-seo bh-split bh-reverse"><div><h2>GEO SEO – Location-Based Visibility</h2><p>For Bahrain businesses, location targeting is crucial. Customers often search with terms like: “near me”, “in Bahrain”, “in Manama”, “best service Bahrain”. We optimize for:</p><ul><li>Bahrain-specific keywords</li><li>Google Maps ranking</li><li>Local directory listings</li><li>GEO intent content</li><li>Arabic + English keyword targeting (optional)</li></ul><p>This makes your business visible to the audience living exactly where you operate.</p></div><img src="{{ asset('wp-content/uploads/2026/03/GEO-SEO.png') }}" alt="Local search visibility and location targeting" width="440" height="350" loading="lazy"></section>
-<section class="bh-seo bh-split"><div><h2>AI-Enhanced SEO Strategy</h2><p>AI is transforming how search platforms show results. We integrate AI SEO by strengthening:</p><ul><li>Topical authority</li><li>Content clusters</li><li>Brand mentions</li><li>Schema + structured data</li><li>Behaviour-focused optimization</li></ul><p>This helps your business remain strong even as search engines evolve.</p></div><img src="{{ asset('wp-content/uploads/2026/03/SEO-Strategy.png') }}" alt="AI enhanced SEO strategy and analytics" width="440" height="350" loading="lazy"></section>
-<section class="bh-bottom"><div><h2>Why Bahrain Businesses Choose Trivo</h2><ul><li>Strategies designed for the Bahrain market</li><li>Focus on performance, not just activity</li><li>Strong creative direction with premium content quality</li><li>Transparent reporting &amp; monthly progress reviews</li><li>Expertise in GEO, AI SEO &amp; AEO</li><li>Team with proven global marketing experience</li></ul></div><div><h2>Let’s Grow Your Business in Bahrain — The Smart Way</h2><p>Whether you need SEO, digital marketing or social media management, Trivo is ready to build your online presence with clarity and purpose.</p><a class="bh-cta" href="{{ route('contact') }}">Book Your Free Marketing Session →</a></div></section>
-</div>
-@include('partials.home-clients', ['headingId' => 'bahrain-clients-title'])
+<article class="bh-redesign" aria-labelledby="bh-page-title">
+    <section class="bh-hero" id="top">
+        <div class="bh-container bh-hero__grid">
+            <div class="bh-hero__copy">
+                <p class="bh-eyebrow"><span class="bh-eyebrow__dot"></span> DIGITAL GROWTH PARTNER <span class="bh-eyebrow__divider">/</span> BAHRAIN</p>
+                <h1 id="bh-page-title">Marketing that moves <span>Bahrain businesses</span> forward.</h1>
+                <p class="bh-hero__lead">Your trusted marketing agency in Bahrain for digital marketing, SEO, AEO, GEO SEO and social media campaigns built around meaningful business growth.</p>
+                <div class="bh-actions">
+                    <a class="bh-button bh-button--primary" href="#bh-contact">Talk to a growth expert <span aria-hidden="true">↗</span></a>
+                    <a class="bh-text-link" href="#bh-services">Explore our services <span aria-hidden="true">→</span></a>
+                </div>
+                <div class="bh-hero__note"><span aria-hidden="true">✳</span> Strategy first. Creative always. Results you can measure.</div>
+            </div>
+            <div class="bh-hero__visual" aria-label="Illustration of a marketing growth dashboard">
+                <div class="bh-visual__orbit bh-visual__orbit--one"></div><div class="bh-visual__orbit bh-visual__orbit--two"></div>
+                <div class="bh-visual__topline"><span>BUILT FOR AMBITION</span><span>MANAMA · BAHRAIN · BEYOND</span></div>
+                <div class="bh-growth-card">
+                    <div class="bh-growth-card__head"><span class="bh-mini-label">GROWTH OVERVIEW</span><span class="bh-growth-card__status"><i></i> Strategy in motion</span></div>
+                    <p>Make every<br>move <em>count.</em></p>
+                    <div class="bh-chart" aria-hidden="true"><i style="--h:25%"></i><i style="--h:38%"></i><i style="--h:32%"></i><i style="--h:48%"></i><i style="--h:56%"></i><i style="--h:51%"></i><i style="--h:70%"></i><i style="--h:82%"></i><i style="--h:94%"></i></div>
+                    <div class="bh-growth-card__foot"><span>VISIBILITY</span><span>ENGAGEMENT</span><span>GROWTH</span></div>
+                </div>
+                <div class="bh-float-tag bh-float-tag--top"><span>↗</span><div><b>Smarter visibility</b><small>Be found where it matters</small></div></div>
+                <div class="bh-float-tag bh-float-tag--bottom"><span>◎</span><div><b>Local understanding</b><small>Built for Bahrain’s market</small></div></div>
+                <div class="bh-visual__spark">✳</div>
+            </div>
+        </div>
+        <div class="bh-hero__bottomline"><span>01 / LOCAL INSIGHT</span><span>02 / CONNECTED STRATEGY</span><span>03 / MEASURABLE GROWTH</span></div>
+    </section>
+
+    <section class="bh-trust" aria-label="Trusted client partnerships">
+        <div class="bh-container bh-trust__inner">
+            <div class="bh-trust__intro"><p class="bh-eyebrow">TRUSTED PARTNERSHIPS</p><h2>Good company<br><span>to grow with.</span></h2></div>
+            <div class="bh-trust__logos">
+                @php
+                    $bahrainClientLogos = [
+                        ['Sanjari-2.png', 'Sanjari'], ['Polla-Tech.png', 'Polla Tech'], ['Al-Bushra.png', 'Al Bushra'],
+                        ['Mumbai-Darshan.png', 'Mumbai Darshan'], ['Brady-Morris.png', 'Brady Morris'], ['Stock-Sovet.png', 'Stock Sovet'],
+                        ['Stop-Over.png', 'Stop Over'], ['Quba-Dates.png', 'Quba Dates'], ['Medikash.png', 'Medikash'],
+                        ['MYVN.png', 'MYVN'], ['Al-Arafat.png', 'Al-Arafat'], ['Al-Rida.png', 'Al-Rida'],
+                        ['Gulshan-Tours.png', 'Gulshan Tours'], ['Global-Duniya.png', 'Global Duniya'],
+                    ];
+                @endphp
+                @foreach ($bahrainClientLogos as [$logo, $name])
+                    <div class="bh-logo"><img src="{{ asset('wp-content/uploads/2026/03/' . $logo) }}" alt="{{ $name }}" loading="lazy"></div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    <section class="bh-intro bh-section">
+        <div class="bh-container bh-intro__grid">
+            <div class="bh-section-index"><span>01</span><span>LOCAL INSIGHT</span></div>
+            <div class="bh-intro__heading"><p class="bh-eyebrow">GROW WITH THE RIGHT PARTNER</p><h2>Good marketing gets attention. <span>Great marketing earns growth.</span></h2></div>
+            <div class="bh-intro__body"><p>Bahrain’s digital landscape moves quickly. Customers use search engines, social platforms and online reviews to decide which brands deserve their attention. Visibility matters—but trust, relevance and a clear strategy turn attention into measurable business results.</p><p>Whether you are a startup in Manama, a retail brand, a restaurant, a corporate service provider or an online store, we shape campaigns around your audience and ambitions.</p><a class="bh-text-link" href="#bh-services">See how we help <span>→</span></a></div>
+        </div>
+    </section>
+
+    <section class="bh-services bh-section" id="bh-services">
+        <div class="bh-container">
+            <div class="bh-section-heading">
+                <div class="bh-section-index"><span>02</span><span>WHAT WE DO</span></div>
+                <div><p class="bh-eyebrow">ONE CONNECTED STRATEGY</p><h2>Every channel.<br><span>Working harder.</span></h2></div>
+                <p class="bh-section-heading__aside">From first impression to final conversion, our digital marketing solutions work together to move your business forward.</p>
+            </div>
+            <div class="bh-service-grid">
+                <article class="bh-service-card bh-service-card--feature"><span class="bh-card-number">01 / PAID & ORGANIC</span><span class="bh-service-icon">↗</span><h3>Digital Marketing in Bahrain</h3><p>Result-focused Google Ads, Meta Ads, landing pages and analytics designed to generate visibility, leads and conversions.</p><a href="{{ url('/contact') }}">Explore service <span>↗</span></a></article>
+                <article class="bh-service-card"><span class="bh-card-number">02 / SEARCH</span><span class="bh-service-icon">⌕</span><h3>SEO in Bahrain</h3><p>Build sustainable search visibility and help customers find your business at the moment they need you.</p><a href="{{ url('/search-engine-optimization') }}">Explore service <span>↗</span></a></article>
+                <article class="bh-service-card"><span class="bh-card-number">03 / SOCIAL</span><span class="bh-service-icon">▧</span><h3>Social Media Marketing</h3><p>Engaging content, considered creative and targeted campaigns across Instagram, Facebook, LinkedIn and TikTok.</p><a href="{{ url('/social-media-marketing') }}">Explore service <span>↗</span></a></article>
+                <article class="bh-service-card"><span class="bh-card-number">04 / STORYTELLING</span><span class="bh-service-icon">✳</span><h3>Content & Brand Communication</h3><p>High-quality storytelling that gives your brand a clear voice and builds lasting audience trust.</p><a href="{{ url('/contact') }}">Explore service <span>↗</span></a></article>
+                <article class="bh-service-card bh-service-card--wide"><span class="bh-card-number">05 / DIGITAL EXPERIENCE</span><span class="bh-service-icon">▱</span><h3>Website & Funnel Optimization</h3><p>Fast, responsive and conversion-friendly digital experiences shaped around how your audience behaves.</p><a href="{{ url('/contact') }}">Explore service <span>↗</span></a></article>
+            </div>
+        </div>
+    </section>
+
+    <section class="bh-search bh-section">
+        <div class="bh-container">
+            <div class="bh-section-heading bh-section-heading--search">
+                <div class="bh-section-index"><span>03</span><span>SEARCH, REIMAGINED</span></div>
+                <div><p class="bh-eyebrow">BE VISIBLE WHERE DECISIONS BEGIN</p><h2>SEO that keeps your business <span>impossible to overlook.</span></h2></div>
+                <p class="bh-section-heading__aside">Search is no longer just a list of links. We help Bahrain businesses strengthen their visibility across traditional search, local discovery and AI-powered answers.</p>
+            </div>
+            <div class="bh-search-list">
+                <article class="bh-search-row"><div class="bh-search-row__num">01</div><div class="bh-search-row__copy"><h3>AEO <span>— Answer Engine Optimization</span></h3><p>Help your business become the answer when people ask questions on Google, ChatGPT, Siri, Gemini and other platforms.</p><div class="bh-pills"><span>Rich answers & featured snippets</span><span>FAQ and conversational search</span><span>Voice query intent</span></div></div><div class="bh-search-art bh-search-art--answer"><div class="bh-search-art__window"><i></i><i></i><i></i><b>?</b><span></span><span></span></div><div class="bh-search-art__bubble">A</div></div></article>
+                <article class="bh-search-row"><div class="bh-search-row__num">02</div><div class="bh-search-row__copy"><h3>GEO SEO <span>— Location-based visibility</span></h3><p>Connect with customers searching for services near them, in Bahrain and across Manama.</p><div class="bh-pills"><span>Bahrain-specific keywords</span><span>Google Maps and local listings</span><span>Arabic + English targeting, when relevant</span></div></div><div class="bh-search-art bh-search-art--geo"><div class="bh-map-pin">⌖</div><div class="bh-map-line"></div><div class="bh-map-dot"></div></div></article>
+                <article class="bh-search-row"><div class="bh-search-row__num">03</div><div class="bh-search-row__copy"><h3>AI-enhanced SEO <span>— Built for what’s next</span></h3><p>Strengthen the signals that help your brand stay relevant as search experiences evolve.</p><div class="bh-pills"><span>Topical authority and content clusters</span><span>Brand mentions and visibility</span><span>Structured data and schema</span></div></div><div class="bh-search-art bh-search-art--ai"><div class="bh-ai-core">AI</div><i></i><i></i><i></i><i></i></div></article>
+            </div>
+        </div>
+    </section>
+
+    <section class="bh-difference bh-section">
+        <div class="bh-container bh-difference__grid">
+            <div class="bh-section-index"><span>04</span><span>THE TRIVO DIFFERENCE</span></div>
+            <div class="bh-difference__headline"><p class="bh-eyebrow">LOCAL RELEVANCE. GLOBAL-LEVEL THINKING.</p><h2>Clear direction.<br><span>Confident growth.</span></h2><p>We bring clear decisions, strong creative execution and transparent performance reviews to every engagement.</p><a class="bh-button bh-button--light" href="#bh-contact">Let’s plan your growth <span>↗</span></a></div>
+            <div class="bh-difference__points">
+                <div><span>01</span><p>Strategies designed for the Bahrain market</p><b>↗</b></div>
+                <div><span>02</span><p>Performance focus, not activity for activity’s sake</p><b>↗</b></div>
+                <div><span>03</span><p>Premium creative direction and content quality</p><b>↗</b></div>
+                <div><span>04</span><p>Transparent reporting and monthly progress reviews</p><b>↗</b></div>
+                <div><span>05</span><p>Expertise across SEO, GEO SEO and AEO</p><b>↗</b></div>
+                <div><span>06</span><p>Global marketing experience, applied with purpose</p><b>↗</b></div>
+            </div>
+            <div class="bh-difference__decoration" aria-hidden="true">✳</div>
+        </div>
+    </section>
+
+    <section class="bh-contact bh-section" id="bh-contact">
+        <div class="bh-container bh-contact__grid">
+            <div class="bh-contact__copy"><p class="bh-eyebrow">READY WHEN YOU ARE</p><h2>Let’s make your next growth chapter <span>count.</span></h2><p>Tell us where you want to go. We’ll help you find the right way to get there.</p><div class="bh-contact__assurance"><span>✳</span> No pressure. Just a useful first conversation.</div></div>
+            <form class="bh-form" data-lead-form method="POST" action="{{ url('/enquiries') }}" aria-label="Get in touch about marketing in Bahrain">
+                @csrf
+                <input type="hidden" name="form" value="contact">
+                <div class="bh-form__honeypot" aria-hidden="true"><label>Leave this field empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+                <div class="bh-form__top"><span>START A CONVERSATION</span><span>BAHRAIN / 2026</span></div>
+                <h3>Tell us about your goals.</h3>
+                <div class="bh-form__fields">
+                    <label><span>Name</span><input name="name" placeholder="Your name" autocomplete="name" maxlength="150" required></label>
+                    <label><span>Work email</span><input type="email" name="email" placeholder="you@company.com" autocomplete="email" maxlength="254" required></label>
+                    <label><span>Company</span><input name="company" placeholder="Company name" autocomplete="organization" maxlength="255"></label>
+                    <label><span>Phone</span><input type="tel" name="phone" placeholder="Phone number" autocomplete="tel" maxlength="50" required></label>
+                    <label class="bh-form__message"><span>What can we help you with?</span><textarea name="message" placeholder="Tell us a little about your goals..." maxlength="10000" required></textarea></label>
+                </div>
+                <button class="bh-button bh-button--primary bh-form__submit" type="submit">Start a conversation <span>↗</span></button>
+                <p class="bh-form__privacy">We’ll only use your details to respond to your enquiry.</p>
+            </form>
+        </div>
+    </section>
 </article>
 @endsection

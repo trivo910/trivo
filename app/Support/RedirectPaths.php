@@ -7,7 +7,7 @@ class RedirectPaths
     public static function source(string $value): bool
     {
         return self::safePath($value) && $value !== '/' && ! str_contains($value, '?') && ! str_contains($value, '#')
-            && ! in_array($value, ['/robots.txt', '/sitemap_index.xml'], true);
+            && ! in_array($value, ['/robots.txt', '/sitemap.xml', '/sitemap_index.xml'], true);
     }
 
     public static function target(string $value): ?string

@@ -47,7 +47,7 @@ it('rejects unsafe destinations', function (string $target) {
 })->with(['https://evil.test/path', '//evil.test', '/%2f%2fevil.test', '/\\evil.test', '/next%0d%0aX-Test:1', '/wp-login.php', '/up', '/a/../b']);
 
 it('rejects protected and query-based source paths', function () {
-    foreach (['/', '/up', '/wp-admin', '/robots.txt', '/sitemap_index.xml', '/old?p=1', '/'.config('trivo.admin_path').'/login'] as $source) {
+    foreach (['/', '/up', '/wp-admin', '/robots.txt', '/sitemap.xml', '/sitemap_index.xml', '/old?p=1', '/'.config('trivo.admin_path').'/login'] as $source) {
         $this->post(route('admin.redirects.store'), ['from_path' => $source, 'to_url' => '/current', 'status_code' => 301])->assertSessionHasErrors('from_path');
     }
     expect(Redirect::query()->count())->toBe(0);

@@ -23,6 +23,7 @@ class PaidSearchPageLayout
         $nodes = array_values(array_filter(iterator_to_array($body->childNodes), fn ($node) => $node instanceof DOMElement));
         $output = $document->createElement('div');
         $output->setAttribute('class', 'paid-search-content');
+        $output->setAttribute('id', 'paid-search-services');
         $rows = [];
         $section = null;
         $mode = 'rows';
@@ -106,6 +107,93 @@ class PaidSearchPageLayout
                 }
             }
             $row->insertBefore($copy, $row->firstChild);
+        }
+
+        // The platform cards carry their own icons; omit the unrelated illustration.
+        foreach ($rows as $row) {
+            if (! str_contains(' '.$row->getAttribute('class').' ', ' paid-search-row--platforms ')) {
+                continue;
+            }
+            foreach (iterator_to_array($row->childNodes) as $child) {
+                if ($child instanceof DOMElement && strtolower($child->tagName) === 'img') {
+                    $row->removeChild($child);
+                }
+            }
+        }
+
+        // The imported lists use line breaks; make them real lists for the
+        // compact layouts while preserving the original text and emphasis.
+        $xpath = new DOMXPath($document);
+        // Present the imported process labels and their descriptions separately.
+        foreach ($xpath->query('./section[contains(concat(" ", normalize-space(@class), " "), " paid-search-intro ")]/ul/li', $output) ?: [] as $step) {
+            if ($step->getElementsByTagName('*')->length) {
+                continue;
+            }
+            $parts = preg_split('/\s+[–—]\s+/u', trim($step->textContent), 2);
+            if (count($parts) !== 2) {
+                continue;
+            }
+            while ($step->firstChild) {
+                $step->removeChild($step->firstChild);
+            }
+            foreach (['strong' => $parts[0], 'span' => $parts[1]] as $tag => $text) {
+                $element = $document->createElement($tag);
+                $element->setAttribute('class', $tag === 'strong' ? 'paid-search-step-title' : 'paid-search-step-description');
+                $element->appendChild($document->createTextNode($text));
+                $step->appendChild($element);
+            }
+        }
+        foreach (['strategy' => 'ol', 'benefits' => 'ul', 'practices' => 'ul'] as $variant => $listTag) {
+            $paragraphs = $xpath->query('.//section[contains(concat(" ", normalize-space(@class), " "), " paid-search-row--'.$variant.' ")]//div[contains(concat(" ", normalize-space(@class), " "), " paid-search-copy ")]/p[br]', $output);
+            foreach (iterator_to_array($paragraphs ?: []) as $paragraph) {
+                $list = $document->createElement($listTag);
+                $item = $document->createElement('li');
+                foreach (iterator_to_array($paragraph->childNodes) as $child) {
+                    if ($child instanceof DOMElement && strtolower($child->tagName) === 'br') {
+                        if (trim($item->textContent) !== '') {
+                            $list->appendChild($item);
+                        }
+                        $item = $document->createElement('li');
+                    } else {
+                        $item->appendChild($child);
+                    }
+                }
+                if (trim($item->textContent) !== '') {
+                    $list->appendChild($item);
+                }
+                if ($list->hasChildNodes()) {
+                    if ($variant === 'strategy') {
+                        foreach ($list->childNodes as $listItem) {
+                            if ($listItem->firstChild && $listItem->firstChild->nodeType === XML_TEXT_NODE) {
+                                $listItem->firstChild->nodeValue = preg_replace('/^\s*\d+[.)]\s*/u', '', $listItem->firstChild->nodeValue);
+                            }
+                        }
+                    }
+                    $paragraph->parentNode->replaceChild($list, $paragraph);
+                }
+            }
+        }
+
+        // Imported copy can already contain checkmarks; the list styling supplies them.
+        foreach (['benefits', 'practices'] as $variant) {
+            $items = $xpath->query('.//section[contains(concat(" ", normalize-space(@class), " "), " paid-search-row--'.$variant.' ")]//li', $output);
+            foreach ($items ?: [] as $item) {
+                foreach ($xpath->query('.//text()', $item) ?: [] as $textNode) {
+                    if (trim($textNode->nodeValue) === '') {
+                        continue;
+                    }
+                    $textNode->nodeValue = preg_replace('/^\s*[✅✔✓☑]\x{FE0F}?\s*/u', '', $textNode->nodeValue);
+                    break;
+                }
+            }
+        }
+
+        $anchor = $xpath->query('./div[@hidden] | ./section[contains(concat(" ", normalize-space(@class), " "), " paid-search-results ")] | ./section[contains(concat(" ", normalize-space(@class), " "), " paid-search-clients ")]', $output)->item(0);
+        foreach (['investment', 'strategy', 'platforms', 'benefits', 'practices'] as $variant) {
+            $row = $xpath->query('./section[contains(concat(" ", normalize-space(@class), " "), " paid-search-row--'.$variant.' ")]', $output)->item(0);
+            if ($row instanceof DOMElement) {
+                $output->insertBefore($row, $anchor);
+            }
         }
         foreach ((new DOMXPath($document))->query('.//a[not(@href)]', $output) ?: [] as $link) {
             $link->setAttribute('href', url('/free-audit'));

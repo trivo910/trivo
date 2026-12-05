@@ -6,92 +6,127 @@
 @section('robots', isset($record) ? ($record->robots ?: config('seo.default_robots')) : config('seo.default_robots'))
 
 @section('content')
-    <article class="about-page">
+    <article class="about-page about-page--redesign">
         <header class="about-page__banner">
+            <div class="about-page__banner-glow" aria-hidden="true"></div>
             <h1>About Us</h1>
         </header>
 
-        <section class="about-page__hero" aria-labelledby="about-hero-title">
-            <h2 id="about-hero-title">Digital marketing solutions designed to generate revenue for your business</h2>
-            <img
-                src="{{ asset('wp-content/uploads/2025/03/teamwork-brainstorming-meeting-new-startup-project-workplace.jpg') }}"
-                alt="A marketing team collaborating around a table"
-                width="768"
-                height="373"
-                fetchpriority="high"
-            >
-        </section>
-
-        <section class="about-page__story" aria-label="About Trivo">
-            <p>We understand that every client has a unique set of requirements and are capable of crafting web strategies to meet those needs. Our work is focused on delivering value, building visibility, and helping businesses grow through digital marketing.</p>
-            <p>We are an India-based web development and digital marketing solutions company. From SEO and social media to paid campaigns and design, we create practical strategies that help businesses reach the right audience and grow with confidence.</p>
-            <p>We believe the best digital marketing is accessible to everyone and not limited to big budgets. We work closely with our clients, keep communication open, and continually improve campaigns to deliver meaningful results.</p>
-        </section>
-
-        <section class="about-page__values" aria-labelledby="about-values-title">
-            <h2 id="about-values-title">Our values</h2>
-            <div class="about-page__value-grid">
-                <article class="about-page__value">
-                    <span class="about-page__value-icon" aria-hidden="true">T</span>
-                    <h3>Transparency</h3>
-                    <p>No smoke and mirrors here. We believe in clear, genuine communication and share the “why” behind the work we do and the way we do it.</p>
-                </article>
-                <article class="about-page__value">
-                    <span class="about-page__value-icon" aria-hidden="true">I</span>
-                    <h3>Integrity</h3>
-                    <p>We prioritise honesty and integrity, always striving to build relationships based on trust and understanding that is earned through consistent, responsible work.</p>
-                </article>
-                <article class="about-page__value">
-                    <span class="about-page__value-icon" aria-hidden="true">S</span>
-                    <h3>Simplicity</h3>
-                    <p>We believe that being an expert should not mean sounding complicated. We make strategies clear, practical, and easy to put into action.</p>
-                </article>
-                <article class="about-page__value">
-                    <span class="about-page__value-icon" aria-hidden="true">P</span>
-                    <h3>Performance</h3>
-                    <p>Being in digital marketing means data is a given. We use it to make better decisions, improve results, and keep your business growing.</p>
-                </article>
-            </div>
-        </section>
-
-        <section class="about-page__provider" aria-labelledby="about-provider-title">
-            <p>Marketing Solutions Provider</p>
-            <div>
-                <h2 id="about-provider-title">We’re a leader in digital marketing solutions</h2>
-                <div>
-                    <p>At Trivo, we deliver cutting-edge digital marketing solutions that help businesses thrive in an ever-evolving digital landscape. With a proven track record of driving results, we leverage the latest technologies, data-driven strategies, and industry expertise to create tailored marketing campaigns that maximise brand visibility, customer engagement, and revenue growth.</p>
-                    <a href="{{ url('/marketing-solutions') }}">Marketing Solutions <span aria-hidden="true">→</span></a>
+        <div class="about-page__container">
+            <section class="about-page__hero" aria-labelledby="about-hero-title">
+                <div class="about-page__hero-copy">
+                    <p class="about-page__eyebrow"><span aria-hidden="true"></span> WHO WE ARE</p>
+                    <h2 id="about-hero-title">Digital marketing solutions designed to generate revenue for <span>your business</span></h2>
+                    <p class="about-page__hero-note">Strategy, creativity and technology working together to move your business forward.</p>
+                    <a class="about-page__button" href="{{ url('/contact') }}">Let’s work together <span aria-hidden="true">→</span></a>
                 </div>
-            </div>
-        </section>
-
-        <section class="about-page__testimonial" aria-labelledby="about-testimonial-title">
-            <h2 id="about-testimonial-title">What our happy customers are saying</h2>
-            <figure>
-                <blockquote>
-                    <p>“I am very grateful to the Trivo IT Solution team and mostly to Mr. Kashif Khan. He helped us select proper products as per our need. Proud to say, my portal was developed and designed by Trivo IT Solution.”</p>
-                </blockquote>
-                <figcaption>
-                    <strong>Ranak Patel</strong>
-                    <span>Director, United Arab Travels &amp; Tours London UK</span>
-                </figcaption>
-                <div class="about-page__review-footer">
-                    <div class="about-page__rating" aria-label="Rated five out of five stars">
-                        <span aria-hidden="true">★★★★★</span>
-                        <small>5000+ client reviews</small>
-                    </div>
-                    <a
-                        class="about-page__reviews-link"
-                        href="https://share.google/V9Qv6dImscMPQSWGX"
-                        target="_blank"
-                        rel="noopener noreferrer"
+                <div class="about-page__hero-media">
+                    <span class="about-page__hero-orbit about-page__hero-orbit--one" aria-hidden="true"></span>
+                    <span class="about-page__hero-orbit about-page__hero-orbit--two" aria-hidden="true"></span>
+                    <img
+                        src="{{ asset('wp-content/uploads/2025/03/teamwork-brainstorming-meeting-new-startup-project-workplace.jpg') }}"
+                        alt="A marketing team collaborating around a table"
+                        width="768"
+                        height="373"
+                        fetchpriority="high"
                     >
-                        View all reviews <span aria-hidden="true">→</span>
-                    </a>
+                    <span class="about-page__hero-image-tag"><span></span> Ideas into impact</span>
                 </div>
-            </figure>
-        </section>
+            </section>
 
-        @include('partials.home-clients', ['headingId' => 'about-clients-title'])
+            <section class="about-page__story" aria-label="About Trivo">
+                <div class="about-page__story-item">
+                    <span class="about-page__story-index">01 / OUR APPROACH</span>
+                    <p>We understand that every client has a unique set of requirements and are capable of crafting web strategies to meet those needs. Our work is focused on delivering value, building visibility, and helping businesses grow through digital marketing.</p>
+                </div>
+                <div class="about-page__story-item">
+                    <span class="about-page__story-index">02 / WHAT WE DO</span>
+                    <p>We are an India-based web development and digital marketing solutions company. From SEO and social media to paid campaigns and design, we create practical strategies that help businesses reach the right audience and grow with confidence.</p>
+                </div>
+                <div class="about-page__story-item about-page__story-item--wide">
+                    <span class="about-page__story-index">03 / OUR PROMISE</span>
+                    <p>We believe the best digital marketing is accessible to everyone and not limited to big budgets. We work closely with our clients, keep communication open, and continually improve campaigns to deliver meaningful results.</p>
+                </div>
+            </section>
+
+            <section class="about-page__values" aria-labelledby="about-values-title">
+                <div class="about-page__section-heading">
+                    <p class="about-page__eyebrow">WHAT GUIDES US</p>
+                    <h2 id="about-values-title">Our values</h2>
+                    <span aria-hidden="true"></span>
+                </div>
+                <div class="about-page__value-grid">
+                    <article class="about-page__value about-page__value--blue">
+                        <span class="about-page__value-icon" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" fill="none"><path d="M24 5 39 11v11c0 10-6.4 16.7-15 21-8.6-4.3-15-11-15-21V11L24 5Z" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/><path d="m16.5 23.5 5 5 10-11" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </span>
+                        <h3>Transparency</h3>
+                        <p>No smoke and mirrors here. We believe in clear, genuine communication and share the “why” behind the work we do and the way we do it.</p>
+                    </article>
+                    <article class="about-page__value about-page__value--purple">
+                        <span class="about-page__value-icon" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" fill="none"><path d="M17 27 12 32a6 6 0 0 0 8.5 8.5l7-7a6 6 0 0 0 0-8.5M31 21l5-5a6 6 0 0 0-8.5-8.5l-7 7a6 6 0 0 0 0 8.5M17 31l14-14" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>
+                        </span>
+                        <h3>Integrity</h3>
+                        <p>We prioritise honesty and integrity, always striving to build relationships based on trust and understanding that is earned through consistent, responsible work.</p>
+                    </article>
+                    <article class="about-page__value about-page__value--gold">
+                        <span class="about-page__value-icon" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" fill="none"><path d="m24 5 18 10-18 10L6 15 24 5Z" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/><path d="6 24 18 10 18-10M6 33l18 10 18-10" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </span>
+                        <h3>Simplicity</h3>
+                        <p>We believe that being an expert should not mean sounding complicated. We make strategies clear, practical, and easy to put into action.</p>
+                    </article>
+                    <article class="about-page__value about-page__value--green">
+                        <span class="about-page__value-icon" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" fill="none"><path d="M7 40h34M11 34V25h8v9M22 34V17h8v17M33 34V9h5v25" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m9 17 10-7 8 3L39 4" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 4h8v8" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </span>
+                        <h3>Performance</h3>
+                        <p>Being in digital marketing means data is a given. We use it to make better decisions, improve results, and keep your business growing.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="about-page__provider" aria-labelledby="about-provider-title">
+                <div class="about-page__provider-copy">
+                    <p class="about-page__provider-label"><span aria-hidden="true"></span> Marketing Solutions Provider</p>
+                    <h2 id="about-provider-title">We’re a leader in <span>digital marketing solutions</span></h2>
+                </div>
+                <div class="about-page__provider-detail">
+                    <p>At Trivo, we deliver cutting-edge digital marketing solutions that help businesses thrive in an ever-evolving digital landscape. With a proven track record of driving results, we leverage the latest technologies, data-driven strategies, and industry expertise to create tailored marketing campaigns that maximise brand visibility, customer engagement, and revenue growth.</p>
+                    <a class="about-page__button about-page__button--blue" href="{{ url('/marketing-solutions') }}">Explore Marketing Solutions <span aria-hidden="true">→</span></a>
+                </div>
+                <span class="about-page__provider-orb" aria-hidden="true"></span>
+            </section>
+
+            <section class="about-page__testimonial" aria-labelledby="about-testimonial-title">
+                <div class="about-page__section-heading">
+                    <p class="about-page__eyebrow">CLIENT STORIES</p>
+                    <h2 id="about-testimonial-title">What our happy customers are saying</h2>
+                    <span aria-hidden="true"></span>
+                </div>
+                <figure class="about-page__testimonial-card">
+                    <span class="about-page__quote-mark" aria-hidden="true">“</span>
+                    <blockquote>
+                        <p>“I am very grateful to the Trivo IT Solution team and mostly to Mr. Kashif Khan. He helped us select proper products as per our need. Proud to say, my portal was developed and designed by Trivo IT Solution.”</p>
+                    </blockquote>
+                    <figcaption>
+                        <strong>Ranak Patel</strong>
+                        <span>Director, United Arab Travels &amp; Tours London UK</span>
+                    </figcaption>
+                    <div class="about-page__review-footer">
+                        <div class="about-page__rating" aria-label="Rated five out of five stars">
+                            <span aria-hidden="true">★★★★★</span>
+                            <small>5000+ client reviews</small>
+                        </div>
+                        <a class="about-page__reviews-link" href="https://share.google/V9Qv6dImscMPQSWGX" target="_blank" rel="noopener noreferrer">
+                            View all reviews <span aria-hidden="true">→</span>
+                        </a>
+                    </div>
+                </figure>
+            </section>
+
+        </div>
+        @include('partials.home-clients', ['headingId' => 'about-clients-title', 'showTrustedPartnershipsBadge' => true])
     </article>
 @endsection
