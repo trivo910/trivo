@@ -321,6 +321,7 @@ seoAuditPopup?.querySelector('[data-audit-form-close]')?.addEventListener('click
 let auditObjectUrl = null;
 let auditGenerating = false;
 document.querySelectorAll('[data-audit-download]').forEach((form) => {
+    if (!(form instanceof HTMLFormElement)) return;
     const dialog = document.querySelector('[data-audit-dialog]');
     const errors = form.querySelector('[data-audit-errors]');
     const submit = form.querySelector('[type="submit"]');
@@ -346,7 +347,14 @@ document.querySelectorAll('[data-audit-download]').forEach((form) => {
         description.textContent = 'We’re checking your website and preparing your PDF. This can take a few minutes; please keep this page open.';
         dialog.showModal();
         try {
-            const response = await fetch(form.action, {
+            // Read the attribute directly: named form controls can shadow DOM properties.
+            const action = form.getAttribute('action');
+            if (!action || action === 'undefined') throw new Error('The report form is not configured. Please refresh the page and try again.');
+            const target = new URL(action, window.location.href);
+            if (target.origin !== window.location.origin || !['http:', 'https:'].includes(target.protocol)) {
+                throw new Error('The report form is not configured. Please refresh the page and try again.');
+            }
+            const response = await fetch(target.href, {
                 method: 'POST',
                 body: new FormData(form),
                 headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
